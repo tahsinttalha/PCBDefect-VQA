@@ -8,9 +8,9 @@ Drop-in upgrade for `pcbdefect_vqa/eval.py` implementing:
   4. Matched 2,000-resample group-clustered bootstrap 95% CIs (omitted when groups < 10).
   5. Cross-tier contradiction auditing (T1-T2, T1-T3, T2-T4 parsed & incl. unparsed).
   6. Deep per-class PKU recall/F1, DeepPCB uniqueness, and invented-class auditing.
-  7. Multi-seed summary helper (`summarise_seeds`) for reporting mean ± SD / min / max.
+  7. Multi-seed summary helper (`summarise_seeds`) reporting mean, min/max range (SD only for n >= 3).
   8. Human-audit statistics: Wilson score 95% CI for pass rates and Gwet's AC1 (Gwet, 2014)
-     with subject-level variance estimator and 95% CI.
+     multi-rater (r >= 2) linearised subject-level variance estimator + subject-level bootstrap 95% CI.
 """
 
 from collections import Counter
@@ -48,6 +48,30 @@ CLEAN_T4_PHRASES = {
     "clean", "none", "nodefectsvisible", "nodefectvisible", "nodefects", "nodefect",
 }
 SOURCES_ORDER = ("Amazon-VisA", "SolDef_AI", "PKU-Market-PCB", "DeepPCB")
+
+DEFAULT_SYNONYM_MAP = {
+    "no defect": "clean", "no defects": "clean", "normal": "clean", "defect-free": "clean", "good": "clean", "none": "clean",
+    "open circuit": "open", "broken trace": "open", "trace break": "open", "disconnected trace": "open", "cut trace": "open",
+    "short circuit": "short", "solder bridge": "short", "bridging": "short", "trace bridge": "short",
+    "mouse bite": "mousebite", "mouse-bite": "mousebite", "edge notch": "mousebite", "nibble": "mousebite",
+    "pinhole": "pin-hole", "pin hole": "pin-hole", "void": "pin-hole", "solder void": "pin-hole",
+    "copper spur": "spur", "protrusion": "spur", "copper protrusion": "spur",
+    "spurious": "spurious copper", "extra copper": "spurious copper", "residual copper": "spurious copper", "copper residue": "spurious copper",
+    "missing drill": "missing hole", "un-drilled hole": "missing hole", "undrilled hole": "missing hole", "absent hole": "missing hole",
+    "scratch": "surface scratch", "scratches": "surface scratch", "trace scratch": "surface scratch",
+    "contamination": "surface contamination", "dirt": "surface contamination", "stain": "surface contamination", "foreign material": "surface contamination", "flux residue": "surface contamination",
+    "missing": "missing component", "absent component": "missing component", "missing ic": "missing component", "missing resistor": "missing component", "missing capacitor": "missing component",
+    "extra": "extra component", "additional component": "extra component", "foreign component": "extra component",
+    "misaligned": "misaligned component", "shifted component": "misaligned component", "offset component": "misaligned component", "skewed component": "misaligned component", "tombstone": "misaligned component",
+    "damaged": "damaged component", "cracked component": "damaged component", "broken component": "damaged component", "chipped component": "damaged component",
+    "burnt": "burnt component", "burned component": "burnt component", "charred component": "burnt component", "scorched component": "burnt component",
+    "bent": "bent pin", "bent lead": "bent pin", "deformed pin": "bent pin", "damaged pin": "bent pin",
+    "defective solder": "defective solder joint", "bad solder": "defective solder joint", "poor solder joint": "defective solder joint", "cold solder": "defective solder joint", "cold joint": "defective solder joint",
+    "excess solder": "excessive solder", "over-soldered": "excessive solder", "too much solder": "excessive solder",
+    "insufficient": "insufficient solder", "starved solder": "insufficient solder", "solder starvation": "insufficient solder", "under-soldered": "insufficient solder",
+    "melted": "melted solder", "reflow defect": "melted solder", "solder splash": "melted solder", "solder ball": "melted solder",
+}
+SYNONYM_MAP = DEFAULT_SYNONYM_MAP
 
 
 def is_clean_record(rec):
@@ -306,43 +330,125 @@ def wilson_ci(k, n, z=1.959963984540054):
     return round(float(p), 4), round(float(max(0.0, centre - half)), 4), round(float(min(1.0, centre + half)), 4)
 
 
-def gwet_ac1_with_ci(rater1, rater2, categories=None, z=1.959963984540054):
+def gwet_ac1_multirater_with_ci(
+    ratings_matrix,
+    categories=None,
+    z=1.959963984540054,
+    n_boot=2000,
+    seed=42,
+):
     """
-    Gwet's AC1 coefficient for 2 raters with subject-level linearised variance estimator
-    and 95% CI (Gwet, 2014, Handbook of Inter-Rater Reliability, 4th ed.).
-    Returns dict: {ac1, se, ci_lo, ci_hi, p_agree, p_chance, n, q}.
+    Gwet's AC1 coefficient for r >= 2 raters (nominal categories) with:
+      1. Gwet (2014) exact multi-rater subject-level linearised variance estimator
+         and 95% Wald CI (ci_lo, ci_hi).
+      2. Optional subject-level multinomial bootstrap 95% CI (boot_ci_lo, boot_ci_hi).
+    Reference: Gwet, K. L. (2014). Handbook of Inter-Rater Reliability (4th ed.), Ch. 2 & 5.
+    Missing ratings (NaN/None) are supported row-wise as long as each retained subject has >= 2 raters.
     """
-    r1 = np.asarray(list(rater1))
-    r2 = np.asarray(list(rater2))
-    assert len(r1) == len(r2) and len(r1) > 1, "Need matching rater arrays with n >= 2."
-    n = len(r1)
-    cats = list(categories) if categories is not None else sorted(set(r1.tolist()) | set(r2.tolist()))
+    arr = np.asarray(ratings_matrix, dtype=object)
+    assert arr.ndim == 2 and arr.shape[1] >= 2, "ratings_matrix must be 2D with >= 2 raters (columns)."
+
+    # Keep only subjects with at least 2 non-missing ratings
+    rows_clean = []
+    for row in arr:
+        vals = [v for v in row if v is not None and not (isinstance(v, float) and math.isnan(v))]
+        if len(vals) >= 2:
+            rows_clean.append(vals)
+    n = len(rows_clean)
+    assert n >= 2, "Need at least 2 subjects with >= 2 non-missing ratings."
+
+    if categories is not None:
+        cats = list(categories)
+    else:
+        cats = sorted({v for row in rows_clean for v in row})
     q = max(2, len(cats))
-    p_a = float(np.mean(r1 == r2))
-    pi = np.array([((r1 == c).sum() + (r2 == c).sum()) / (2.0 * n) for c in cats], dtype=np.float64)
+    cat_to_idx = {c: idx for idx, c in enumerate(cats)}
+
+    r_i = np.array([len(row) for row in rows_clean], dtype=np.float64)
+    r_ik = np.zeros((n, q), dtype=np.float64)
+    for i, row in enumerate(rows_clean):
+        for v in row:
+            if v in cat_to_idx:
+                r_ik[i, cat_to_idx[v]] += 1.0
+
+    # Pairwise observed agreement per subject
+    p_a_i = np.sum(r_ik * (r_ik - 1.0), axis=1) / (r_i * (r_i - 1.0))
+    p_a = float(np.mean(p_a_i))
+
+    # Marginal category proportions across subjects
+    r_frac = r_ik / r_i[:, None]
+    pi = np.mean(r_frac, axis=0)
     p_e = float((1.0 / (q - 1.0)) * np.sum(pi * (1.0 - pi)))
+
+    n_raters_min = int(np.min(r_i))
+    n_raters_max = int(np.max(r_i))
+    n_raters = n_raters_max if n_raters_min == n_raters_max else round(float(np.mean(r_i)), 2)
+
     if p_e >= 1.0:
-        return {"ac1": 1.0, "se": 0.0, "ci_lo": 1.0, "ci_hi": 1.0, "p_agree": round(p_a, 4), "p_chance": round(p_e, 4), "n": int(n), "q": int(q)}
+        return {
+            "ac1": 1.0,
+            "se": 0.0,
+            "ci_lo": 1.0,
+            "ci_hi": 1.0,
+            "boot_ci_lo": 1.0 if n_boot > 0 else None,
+            "boot_ci_hi": 1.0 if n_boot > 0 else None,
+            "p_agree": round(p_a, 4),
+            "p_chance": round(p_e, 4),
+            "n": int(n),
+            "n_raters": n_raters,
+            "q": int(q),
+            "ci_method": "Gwet (2014) multi-rater analytic subject-level linearised variance",
+        }
+
     ac1 = (p_a - p_e) / (1.0 - p_e)
-    psi_i = (r1 == r2).astype(np.float64)
-    r_ik = np.column_stack([((r1 == c).astype(np.float64) + (r2 == c).astype(np.float64)) for c in cats])
-    p_e_i = (1.0 / (q - 1.0)) * ((r_ik @ (1.0 - pi)) / 2.0)
-    ac1_i = (psi_i - p_e) / (1.0 - p_e)
+    p_e_i = (1.0 / (q - 1.0)) * (r_frac @ (1.0 - pi))
+    ac1_i = (p_a_i - p_e) / (1.0 - p_e)
     ac1_star = ac1_i - 2.0 * (1.0 - ac1) * (p_e_i - p_e) / (1.0 - p_e)
     var = float(np.sum((ac1_star - ac1) ** 2) / (n * (n - 1)))
     se = math.sqrt(max(0.0, var))
     ci_lo = max(-1.0, ac1 - z * se)
     ci_hi = min(1.0, ac1 + z * se)
+
+    boot_ci_lo, boot_ci_hi = None, None
+    if n_boot and n_boot > 0:
+        rng = np.random.default_rng(seed)
+        w = rng.multinomial(n, np.full(n, 1.0 / n), size=int(n_boot)).astype(np.float64) / float(n)
+        pa_b = w @ p_a_i
+        pi_b = w @ r_frac
+        pe_b = (1.0 / (q - 1.0)) * np.sum(pi_b * (1.0 - pi_b), axis=1)
+        ac1_b = np.where(pe_b >= 1.0, 1.0, (pa_b - pe_b) / np.maximum(1e-12, 1.0 - pe_b))
+        ac1_b = np.clip(ac1_b, -1.0, 1.0)
+        lo_b, hi_b = np.percentile(ac1_b, [2.5, 97.5])
+        boot_ci_lo = round(float(lo_b), 4)
+        boot_ci_hi = round(float(hi_b), 4)
+
     return {
         "ac1": round(float(ac1), 4),
         "se": round(float(se), 4),
         "ci_lo": round(float(ci_lo), 4),
         "ci_hi": round(float(ci_hi), 4),
+        "boot_ci_lo": boot_ci_lo,
+        "boot_ci_hi": boot_ci_hi,
         "p_agree": round(p_a, 4),
         "p_chance": round(p_e, 4),
         "n": int(n),
+        "n_raters": n_raters,
         "q": int(q),
+        "ci_method": "Gwet (2014) multi-rater analytic subject-level linearised variance",
     }
+
+
+def gwet_ac1_with_ci(rater1, rater2, categories=None, z=1.959963984540054):
+    """
+    Gwet's AC1 coefficient for 2 raters with subject-level linearised variance estimator
+    and 95% CI (Gwet, 2014, Handbook of Inter-Rater Reliability, 4th ed.).
+    Delegates to `gwet_ac1_multirater_with_ci(..., n_boot=0)`.
+    """
+    r1 = list(rater1)
+    r2 = list(rater2)
+    assert len(r1) == len(r2) and len(r1) > 1, "Need matching rater arrays with n >= 2."
+    mat = np.column_stack([r1, r2])
+    return gwet_ac1_multirater_with_ci(mat, categories=categories, z=z, n_boot=0)
 
 
 def gate_val(val, parse_rate, threshold=PARSE_GATE_THRESHOLD):
@@ -503,7 +609,7 @@ def evaluate_subset(model_name, subset_name, recs, pred_map, rare_idx, comm_idx,
 
 
 def summarise_seeds(df_main, model_keys, metrics=None):
-    """Aggregate multiple seeds of one architecture into mean, SD, min, max."""
+    """Aggregate multiple seeds of one architecture into mean, min/max range (and SD only when n >= 3)."""
     if metrics is None:
         metrics = [
             "visa_t1_acc", "visa_t1_bal_acc", "t2_macro21", "t2_macro20_def",
@@ -518,13 +624,25 @@ def summarise_seeds(df_main, model_keys, metrics=None):
         vals = pd.to_numeric(sub[mc], errors="coerce").dropna().values
         if len(vals) == 0:
             continue
+        mean = float(np.mean(vals))
+        mn = float(np.min(vals))
+        mx = float(np.max(vals))
+        if len(vals) < 3:
+            sd_val = None
+            spread = f"{mean:.4f} [{mn:.4f}, {mx:.4f}]"
+        else:
+            sd_f = float(np.std(vals, ddof=1))
+            sd_val = round(sd_f, 4)
+            spread = f"{mean:.4f} ± {sd_f:.4f} [{mn:.4f}, {mx:.4f}]"
         rows.append({
             "metric": mc,
             "n_seeds": int(len(vals)),
-            "mean": round(float(np.mean(vals)), 4),
-            "sd": round(float(np.std(vals, ddof=1)), 4) if len(vals) > 1 else 0.0,
-            "min": round(float(np.min(vals)), 4),
-            "max": round(float(np.max(vals)), 4),
+            "mean": round(mean, 4),
+            "sd": sd_val,
+            "min": round(mn, 4),
+            "max": round(mx, 4),
+            "range_str": f"[{mn:.4f}, {mx:.4f}]",
+            "mean_with_spread": spread,
         })
     return pd.DataFrame(rows)
 
