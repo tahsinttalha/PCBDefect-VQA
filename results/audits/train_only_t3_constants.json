@@ -1,0 +1,49 @@
+{
+  "per_source": {
+    "Amazon-VisA": {
+      "regions": [
+        "centre"
+      ],
+      "train_def_n": 1246,
+      "train_jaccard": 0.5762
+    },
+    "SolDef_AI": {
+      "regions": [
+        "centre"
+      ],
+      "train_def_n": 640,
+      "train_jaccard": 0.5896
+    },
+    "PKU-Market-PCB": {
+      "regions": [
+        "top-middle",
+        "centre-left",
+        "centre",
+        "centre-right",
+        "bottom-left",
+        "bottom-middle"
+      ],
+      "train_def_n": 931,
+      "train_jaccard": 0.2083
+    },
+    "DeepPCB": {
+      "regions": [
+        "top-left",
+        "top-middle",
+        "centre-left",
+        "centre",
+        "centre-right",
+        "bottom-middle"
+      ],
+      "train_def_n": 327,
+      "train_jaccard": 0.4842
+    }
+  },
+  "source_blind_global": {
+    "regions": [
+      "centre"
+    ],
+    "train_def_n": 3144,
+    "train_jaccard": 0.4102
+  }
+}

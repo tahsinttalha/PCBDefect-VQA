@@ -1,0 +1,6 @@
+model,n_deeppcb,n_unique_t2,top_t2_count,top_t2_frac,top_t2_is_trainmaj,top_t2_str,n_unique_t4,top_t4_count,top_t4_frac,n_unique_t4_224,top_t4_224_count
+lora_internvl3_5_2b,42,1,42,1.0,True,"mousebite, open, pin-hole, short, spur, spurious copper",1,42,1.0,1,42
+lora_qwen35_2b,42,2,41,0.9762,False,"mousebite, open, short, spur, spurious copper",2,39,0.9286,2,39
+lora_qwen35_2b_seed123,42,2,34,0.8095,True,"mousebite, open, pin-hole, short, spur, spurious copper",2,35,0.8333,2,35
+lora_qwen3_vl_2b,42,3,27,0.6429,True,"mousebite, open, pin-hole, short, spur, spurious copper",2,29,0.6905,2,29
+lora_smolvlm2_2_2b,42,3,36,0.8571,True,"mousebite, open, pin-hole, short, spur, spurious copper",3,25,0.5952,3,25

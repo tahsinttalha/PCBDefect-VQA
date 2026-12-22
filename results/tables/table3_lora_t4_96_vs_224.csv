@@ -1,0 +1,6 @@
+model,has_prompt_matched_224,parse_t4_96,t4_macro21_96_gated,deeppcb_parse_96,deeppcb_t4_act21_96_gated,deeppcb_contra_t2_t4_96,all_contra_t2_t4_96,all_contra_t2_t4_incl_unparsed_96,parse_t4_224,t4_macro21_224_gated,deeppcb_parse_224,deeppcb_t4_act21_224_gated,deeppcb_contra_t2_t4_224,all_contra_t2_t4_224
+lora_internvl3_5_2b,True,1.0,0.3202,1.0,0.7215,42,93,93,1.0,0.3440,1.0,0.8577,0,51
+lora_qwen35_2b,True,1.0,0.4594,1.0,0.5822,41,73,73,1.0,0.4594,1.0,0.5822,41,73
+lora_qwen35_2b_seed123,True,0.9871,0.5451,0.8333,n/a* (0.6644),35,49,56,1.0,0.5813,1.0,0.8617,5,19
+lora_qwen3_vl_2b,True,1.0,0.5463,1.0,0.7776,33,65,65,1.0,0.5624,1.0,0.8582,9,41
+lora_smolvlm2_2_2b,True,0.954,0.1837,0.4048,n/a* (0.3215),17,135,160,1.0,0.2675,1.0,0.7651,19,137
