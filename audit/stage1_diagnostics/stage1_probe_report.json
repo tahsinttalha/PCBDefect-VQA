@@ -1,0 +1,629 @@
+{
+  "adapter_dir": "/kaggle/input/notebooks/tahsinttalha/pcbdefect-vqa-v3-0-benchmarking-fine-tuning/lora_qwen35_2b_4ep_holdout_outputs/best_adapter",
+  "elapsed_seconds": 497.1,
+  "probe_a_deeppcb_t4_224tok": {
+    "parsed": 42,
+    "total": 42,
+    "sample_outputs": [
+      {
+        "portable_path": "DeepPCB/PCBData/group12300/12300/12300142_test.jpg",
+        "gt_classes": [
+          "mousebite",
+          "open",
+          "pin-hole",
+          "spur",
+          "spurious copper"
+        ],
+        "parsed_ok": true,
+        "pred_classes": [
+          "mousebite",
+          "open",
+          "short",
+          "spur",
+          "spurious copper"
+        ],
+        "raw_t4": "mousebite: A ragged, semi-circular notch eaten into the edge of a copper trace, narrowing the conductor and increasing electrical resistance.\nopen: An unintended break or gap in a copper trace that interrupts electrical continuity along the circuit path.\nshort: An unwanted copper bridge connecting two adjacent conductive traces, causing an unintended electrical connection.\nspur: An unwanted sharp copper protrusion extending outward from a trace edge, risking an electrical short with neighbouring tracks.\nspurious copper: Isolated residual copper debris left on the insulating substrate that should have been etched away during manufacturing."
+      },
+      {
+        "portable_path": "DeepPCB/PCBData/group90100/90100/90100042_test.jpg",
+        "gt_classes": [
+          "open",
+          "pin-hole",
+          "short",
+          "spur",
+          "spurious copper"
+        ],
+        "parsed_ok": true,
+        "pred_classes": [
+          "mousebite",
+          "open",
+          "short",
+          "spur",
+          "spurious copper"
+        ],
+        "raw_t4": "mousebite: A ragged, semi-circular notch eaten into the edge of a copper trace, narrowing the conductor and increasing electrical resistance.\nopen: An unintended break or gap in a copper trace that interrupts electrical continuity along the circuit path.\nshort: An unwanted copper bridge connecting two adjacent conductive traces, causing an unintended electrical connection.\nspur: An unwanted sharp copper protrusion extending outward from a trace edge, risking an electrical short with neighbouring tracks.\nspurious copper: Isolated residual copper debris left on the insulating substrate that should have been etched away during manufacturing."
+      },
+      {
+        "portable_path": "DeepPCB/PCBData/group12300/12300/12300126_test.jpg",
+        "gt_classes": [
+          "mousebite",
+          "open",
+          "pin-hole",
+          "short",
+          "spur"
+        ],
+        "parsed_ok": true,
+        "pred_classes": [
+          "mousebite",
+          "open",
+          "short",
+          "spur",
+          "spurious copper"
+        ],
+        "raw_t4": "mousebite: A ragged, semi-circular notch eaten into the edge of a copper trace, narrowing the conductor and increasing electrical resistance.\nopen: An unintended break or gap in a copper trace that interrupts electrical continuity along the circuit path.\nshort: An unwanted copper bridge connecting two adjacent conductive traces, causing an unintended electrical connection.\nspur: An unwanted sharp copper protrusion extending outward from a trace edge, risking an electrical short with neighbouring tracks.\nspurious copper: Isolated residual copper debris left on the insulating substrate that should have been etched away during manufacturing."
+      }
+    ]
+  },
+  "probe_b_pku_resolution": {
+    "512": {
+      "exact_match": "9/30 (30.0%)",
+      "pred_distribution": {
+        "missing hole": 4,
+        "spur": 26
+      },
+      "eval_peak_vram_gb": 4.279,
+      "rows": [
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_missing_hole_01_3_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_missing_hole_03_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/val/images/rotation_270_light_07_missing_hole_08_2_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_missing_hole_06_1_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "missing hole",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/test/images/rotation_90_light_05_missing_hole_03_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_mouse_bite_10_3_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_mouse_bite_01_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_05_mouse_bite_07_3_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/test/images/l_light_07_mouse_bite_03_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_mouse_bite_10_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_2_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_open_circuit_03_1_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_open_circuit_04_1_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_open_circuit_02_2_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_1_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/test/images/rotation_90_light_07_short_04_1_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_short_09_2_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/val/images/rotation_90_light_05_short_02_2_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_short_09_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_short_08_1_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_spur_06_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_spur_03_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_05_spur_01_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_spur_04_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_spur_04_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_spurious_copper_07_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_spurious_copper_01_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_spurious_copper_04_4_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_spurious_copper_02_3_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/val/images/rotation_270_light_07_spurious_copper_07_5_600.jpg",
+          "img_size_used": [
+            512,
+            512
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        }
+      ]
+    },
+    "1024": {
+      "exact_match": "8/30 (26.7%)",
+      "pred_distribution": {
+        "missing hole": 3,
+        "spur": 27
+      },
+      "eval_peak_vram_gb": 4.287,
+      "rows": [
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_missing_hole_01_3_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_missing_hole_03_4_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/val/images/rotation_270_light_07_missing_hole_08_2_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "missing hole",
+          "pred": "missing hole"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_missing_hole_06_1_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "missing hole",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/test/images/rotation_90_light_05_missing_hole_03_4_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "missing hole",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_mouse_bite_10_3_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_mouse_bite_01_5_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_05_mouse_bite_07_3_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/test/images/l_light_07_mouse_bite_03_5_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_mouse_bite_10_5_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "mousebite",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_2_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_open_circuit_03_1_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_05_open_circuit_04_1_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_open_circuit_02_2_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_1_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "open",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/test/images/rotation_90_light_07_short_04_1_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_short_09_2_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/val/images/rotation_90_light_05_short_02_2_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_short_09_4_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_short_08_1_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "short",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_spur_06_5_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_spur_03_5_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_05_spur_01_4_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_270_light_07_spur_04_5_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_07_spur_04_4_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spur",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_spurious_copper_07_5_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_spurious_copper_01_4_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/l_light_07_spurious_copper_04_4_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/train/images/rotation_90_light_05_spurious_copper_02_3_600.jpg",
+          "img_size_used": [
+            600,
+            600
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        },
+        {
+          "path": "PKU-Market-PCB/val/images/rotation_270_light_07_spurious_copper_07_5_600.jpg",
+          "img_size_used": [
+            601,
+            601
+          ],
+          "gt": "spurious copper",
+          "pred": "spur"
+        }
+      ]
+    }
+  }
+}
