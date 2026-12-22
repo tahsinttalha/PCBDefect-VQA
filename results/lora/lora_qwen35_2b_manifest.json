@@ -1,0 +1,104 @@
+{
+  "model_id": "Qwen/Qwen3.5-2B",
+  "epochs": 4,
+  "best_epoch": 2,
+  "best_val_loss": 0.313,
+  "seed": 42,
+  "lora_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "lr": 0.0002,
+    "effective_batch_size": 8,
+    "max_image_edge": 512,
+    "vision_encoder_frozen": true,
+    "n_adapted_modules": 152,
+    "trainable_params": 15859712,
+    "total_params": 2229101376,
+    "trainable_pct": 0.7115
+  },
+  "epoch_summaries": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 0.4173,
+      "val_loss": 0.3306,
+      "is_best": true,
+      "epoch_minutes": 116.18,
+      "val_seconds": 281.7
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 0.2426,
+      "val_loss": 0.313,
+      "is_best": true,
+      "epoch_minutes": 114.43,
+      "val_seconds": 254.2
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 0.145,
+      "val_loss": 0.3524,
+      "is_best": false,
+      "epoch_minutes": 113.92,
+      "val_seconds": 255.6
+    },
+    {
+      "epoch": 4,
+      "mean_train_loss": 0.0853,
+      "val_loss": 0.4223,
+      "is_best": false,
+      "epoch_minutes": 117.84,
+      "val_seconds": 262.1
+    }
+  ],
+  "stop_token_ids": [
+    248046,
+    248044
+  ],
+  "train_peak_vram_gb_by_gpu": {
+    "0": 6.235,
+    "1": 6.235
+  },
+  "eval_peak_vram_gb_by_gpu": {
+    "0": 4.458,
+    "1": 4.458
+  },
+  "total_elapsed_minutes": 479.75,
+  "metrics": {
+    "model": "LoRA_FP16_Qwen3.5-2B_4ep_Holdout",
+    "visa_n": 188,
+    "test_n": 543,
+    "rare_class_count": 7,
+    "common_class_count": 14,
+    "visa_t1_acc": 0.8511,
+    "visa_t1_bal_acc": 0.8419,
+    "t2_macro_f1": 0.5034,
+    "t2_macro_f1_ci95": [
+      0.3559,
+      0.5572
+    ],
+    "t2_micro_f1": 0.6184,
+    "t2_rare7_macro_f1": 0.3905,
+    "t2_common14_macro_f1": 0.5598,
+    "t3_def_only_micro_f1": 0.4085,
+    "t3_def_only_jaccard": 0.3518,
+    "t4_impact_macro_f1": 0.4594,
+    "t4_impact_micro_f1": 0.5918,
+    "parse_rate_t1": 1.0,
+    "parse_rate_t2": 1.0,
+    "parse_rate_t3": 0.9982,
+    "parse_rate_t4": 1.0,
+    "t1_t2_contradiction_rate": 0.0516,
+    "paper_ready_row": {
+      "Model": "LoRA_FP16_Qwen3.5-2B (Best Val)",
+      "VisA T1 Acc / BalAcc": "0.8511 / 0.8419",
+      "T2 Macro-F1 (95% CI)": "0.5034 [0.3559, 0.5572]",
+      "T2 Rare-7 / Comm-14": "0.3905 / 0.5598",
+      "T3 Def-Only Micro / Jaccard": "0.4085 / 0.3518",
+      "T4 Impact Macro-F1": "0.4594",
+      "Parse Rate T1/T2/T3/T4": "1.00/1.00/1.00/1.00",
+      "T1-T2 Contradiction": "0.0516"
+    }
+  },
+  "scoring_error": null
+}

@@ -1,0 +1,72 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "short_tag": "qwen3_vl_2b",
+  "smoke_test": false,
+  "parity_protocol": "Exact Run 1 (Qwen3.5-2B) LOCKED_PROMPTS + qa_pairs T4 + load_clean_image + row-major T3 + fp32 LoRA + no_sync + use_cache eval",
+  "seed": 42,
+  "epochs": 4,
+  "best_epoch": 2,
+  "best_val_loss": 0.2909,
+  "lora_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "lr": 0.0002,
+    "effective_batch_size": 8,
+    "max_image_edge": 512,
+    "vision_encoder_frozen": true,
+    "n_target_modules": 204,
+    "trainable_params": 18350080,
+    "total_params": 2145882112,
+    "trainable_pct": 0.8551,
+    "disable_multi_tile": false
+  },
+  "stop_token_ids": [
+    151645,
+    151643
+  ],
+  "nan_overflow_skips": 0,
+  "train_peak_vram_gb_by_gpu": {
+    "0": 5.466,
+    "1": 5.466
+  },
+  "eval_peak_vram_gb_by_gpu": {
+    "0": 4.352,
+    "1": 4.352
+  },
+  "total_elapsed_minutes": 362.86,
+  "epoch_summaries": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 0.4233,
+      "val_loss": 0.3507,
+      "is_best": true,
+      "epoch_minutes": 87.35,
+      "val_seconds": 258.9
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 0.2171,
+      "val_loss": 0.2909,
+      "is_best": true,
+      "epoch_minutes": 86.26,
+      "val_seconds": 248.4
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 0.1391,
+      "val_loss": 0.3128,
+      "is_best": false,
+      "epoch_minutes": 85.98,
+      "val_seconds": 248.5
+    },
+    {
+      "epoch": 4,
+      "mean_train_loss": 0.0922,
+      "val_loss": 0.407,
+      "is_best": false,
+      "epoch_minutes": 85.97,
+      "val_seconds": 248.1
+    }
+  ]
+}

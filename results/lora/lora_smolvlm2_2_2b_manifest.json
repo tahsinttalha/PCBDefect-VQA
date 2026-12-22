@@ -1,0 +1,82 @@
+{
+  "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+  "short_tag": "smolvlm2_2_2b",
+  "smoke_test": false,
+  "parity_protocol": "Exact Run 1 LOCKED_PROMPTS + qa_pairs T4 + load_clean_image + row-major T3 + fp32 LoRA + no_sync + use_cache eval",
+  "seed": 42,
+  "epochs": 4,
+  "best_epoch": 1,
+  "best_val_loss": 0.3539,
+  "tiling_config": {
+    "tile_mode": "single",
+    "do_image_splitting": false,
+    "size": "SizeDict(height=None, width=None, longest_edge=1536, shortest_edge=None, max_height=None, max_width=None, min_pixels=None, max_pixels=None)",
+    "max_image_size": {
+      "longest_edge": 384
+    }
+  },
+  "lora_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "lr": 0.0002,
+    "effective_batch_size": 8,
+    "max_image_edge": 512,
+    "vision_encoder_frozen": true,
+    "n_target_modules": 169,
+    "n_connector_modules": 1,
+    "n_llm_modules": 168,
+    "trainable_params": 18286592,
+    "total_params": 2265071472,
+    "trainable_pct": 0.8073,
+    "disable_multi_tile": true
+  },
+  "stop_token_ids": [
+    49279,
+    2
+  ],
+  "nan_overflow_skips": 0,
+  "train_peak_vram_gb_by_gpu": {
+    "0": 4.868,
+    "1": 4.868
+  },
+  "eval_peak_vram_gb_by_gpu": {
+    "0": 4.549,
+    "1": 4.549
+  },
+  "total_elapsed_minutes": 396.31,
+  "epoch_summaries": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 0.4779,
+      "val_loss": 0.3539,
+      "is_best": true,
+      "epoch_minutes": 97.61,
+      "val_seconds": 336.2
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 0.2298,
+      "val_loss": 0.3818,
+      "is_best": false,
+      "epoch_minutes": 95.62,
+      "val_seconds": 322.3
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 0.1551,
+      "val_loss": 0.3671,
+      "is_best": false,
+      "epoch_minutes": 96.11,
+      "val_seconds": 324.4
+    },
+    {
+      "epoch": 4,
+      "mean_train_loss": 0.1115,
+      "val_loss": 0.4713,
+      "is_best": false,
+      "epoch_minutes": 94.49,
+      "val_seconds": 319.9
+    }
+  ]
+}

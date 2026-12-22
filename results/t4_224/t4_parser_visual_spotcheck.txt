@@ -1,0 +1,78 @@
+=== VISUAL SPOT-CHECK: 5 RAW TIER 4 OUTPUTS PER MODEL (CANONICAL PARSER) ===
+
+--- preds_zeroshot_gemma4_e2b.json ---
+  [SolDef_AI     ] ok=True  | parsed=['defective solder joint'] | raw='defective solder joint: This can lead to intermittent or complete circuit failure at the connection point.'
+  [Amazon-VisA   ] ok=True  | parsed=['defective solder joint'] | raw='defective solder joint: This could lead to intermittent or complete circuit failure at the connection point.'
+  [Amazon-VisA   ] ok=True  | parsed=['defective solder joint'] | raw='defective solder joint: This could lead to intermittent or complete circuit failure at that connection.'
+  [PKU-Market-PCB] ok=True  | parsed=['defective solder joint'] | raw='defective solder joint: This could lead to intermittent or complete circuit failure at that connection.'
+  [Amazon-VisA   ] ok=True  | parsed=['defective solder joint'] | raw='defective solder joint: This can lead to intermittent or complete circuit failure at the connection point.'
+
+--- preds_zeroshot_internvl3_5_1b.json ---
+  [SolDef_AI     ] ok=False | parsed=[] | raw='Bent pin: The component is bent, which could cause it to misalign with other parts or fail to function properl...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='No defects visible. The board appears to be clean with no visible defects such as bent pins, burnt components,...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='No defects visible. The board appears to be free of any visible defects such as bent pins, burnt components, d...'
+  [PKU-Market-PCB] ok=False | parsed=[] | raw='<defect_name>: bent pin\n<defect_name>: burnt component\n<defect_name>: damaged component\n<defect_name>: defecti...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='No defects visible. The board appears to be clean with no visible bent pins, burnt components, damaged compone...'
+
+--- preds_zeroshot_internvl3_5_2b.json ---
+  [SolDef_AI     ] ok=True  | parsed=['burnt component', 'missing component', 'missing hole', 'open', 'surface contamination'] | raw='burnt component: The component appears to be burnt, which can lead to electrical failures or short circuits.\n\n...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='- burnt component: The small rectangular component in the center appears discolored, indicating it may have be...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='- bent pin: The pin on the left side of the board appears bent.\n- melted solder: There is visible melted solde...'
+  [PKU-Market-PCB] ok=True  | parsed=['defective solder joint', 'insufficient solder', 'melted solder', 'surface contamination'] | raw='- defective solder joint: The solder joints appear uneven and may not be properly soldered, which can lead to ...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='- bent pin: The three pins at the top are bent, which can cause a short circuit or prevent proper connection t...'
+
+--- preds_zeroshot_lfm2_vl_1_6b.json ---
+  [SolDef_AI     ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [PKU-Market-PCB] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+
+--- preds_zeroshot_qwen3_5_2b.json ---
+  [SolDef_AI     ] ok=False | parsed=[] | raw='Based on the visual inspection of the printed circuit board (PCB) image:\n\n1.  **Defect Analysis:**\n    *   **D...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='Based on the visual inspection of the printed circuit board (PCB) image:\n\n1.  **Defect: bent pin**\n    *   **L...'
+  [PKU-Market-PCB] ok=False | parsed=[] | raw='Based on the visual inspection of the provided Printed Circuit Board (PCB) image, the following defects are id...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='Based on the visual inspection of the printed circuit board (PCB), the following defects are identified:\n\n1.  ...'
+
+--- preds_zeroshot_qwen3_vl_2b.json ---
+  [SolDef_AI     ] ok=True  | parsed=['burnt component'] | raw='burnt component: the component has a blackened, charred appearance, indicating overheating or thermal damage d...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['bent pin', 'missing component', 'missing hole', 'surface contamination'] | raw='bent pin: The three metal pins on the left side of the board are bent, which can cause a short circuit or prev...'
+  [PKU-Market-PCB] ok=False | parsed=[] | raw='missing hole: The hole in the upper right corner is missing, which could lead to a potential open circuit if t...'
+  [Amazon-VisA   ] ok=True  | parsed=['bent pin', 'burnt component', 'damaged component', 'defective solder joint'] | raw='bent pin: The three pins on the top of the board are bent, which can cause a short circuit or prevent proper c...'
+
+--- preds_zeroshot_smolvlm2_2_2b.json ---
+  [SolDef_AI     ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [PKU-Market-PCB] ok=True  | parsed=['clean'] | raw='No defects visible.'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='No defects visible.'
+
+--- preds_zeroshot_smolvlm2_500m.json ---
+  [SolDef_AI     ] ok=False | parsed=[] | raw='bent pin, burnt component, damaged component, defective solder joint, excessive solder, extra component, insuf...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='bent pin, burnt component, damaged component, defective solder joint, excessive solder, extra component, insuf...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='bent pin, burnt component, damaged component, defective solder joint, excessive solder, extra component, insuf...'
+  [PKU-Market-PCB] ok=False | parsed=[] | raw='bent pin, burnt component, damaged component, defective solder joint, excessive solder, extra component, insuf...'
+  [Amazon-VisA   ] ok=False | parsed=[] | raw='bent pin, burnt component, damaged component, defective solder joint, excessive solder, extra component, insuf...'
+
+--- preds_lora_internvl3_5_2b_test543.json ---
+  [SolDef_AI     ] ok=True  | parsed=['insufficient solder'] | raw='insufficient solder: An under-filled solder fillet with incomplete wetting, creating a weak mechanical and ele...'
+  [Amazon-VisA   ] ok=True  | parsed=['melted solder'] | raw='melted solder: Thermal deformation or reflowed solder pooling across pads or component edges, risking electric...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='clean'
+  [PKU-Market-PCB] ok=True  | parsed=['open'] | raw='open: An unintended break or gap in a copper trace that interrupts electrical continuity along the circuit pat...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='clean'
+
+--- preds_lora_qwen35_2b_test543.json ---
+  [SolDef_AI     ] ok=True  | parsed=['solder spike'] | raw='solder spike: A sharp, pointed projection of solder protruding from the joint that can cause short circuits or...'
+  [Amazon-VisA   ] ok=True  | parsed=['melted solder'] | raw='melted solder: Thermal deformation or reflowed solder pooling across pads or component edges, risking electric...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='clean'
+  [PKU-Market-PCB] ok=True  | parsed=['spur'] | raw='spur: An unwanted sharp copper protrusion extending outward from a trace edge, risking an electrical short wit...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='clean'
+
+--- preds_lora_qwen3_vl_2b_test543.json ---
+  [SolDef_AI     ] ok=True  | parsed=['excessive solder', 'solder spike'] | raw='excessive solder: An over-deposited solder fillet forming a bulbous joint that risks bridging adjacent compone...'
+  [Amazon-VisA   ] ok=True  | parsed=['surface scratch'] | raw='surface scratch: An abrasive score mark across the board surface or solder mask that can expose or sever under...'
+  [Amazon-VisA   ] ok=True  | parsed=['clean'] | raw='clean'
+  [PKU-Market-PCB] ok=True  | parsed=['spur'] | raw='spur: An unwanted sharp copper protrusion extending outward from a trace edge, risking an electrical short wit...'
+  [Amazon-VisA   ] ok=True  | parsed=['missing component'] | raw='missing component: An unpopulated component footprint or missing connector pin where a required electronic par...'
