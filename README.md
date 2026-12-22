@@ -1,4 +1,4 @@
-# PCBDefect-VQA-v3.0
+# PCBDefect-VQA
 
 **Auditing and Benchmarking Lightweight Vision-Language Models (< 2.5B) for Multi-Tier Industrial PCB Defect Inspection**
 
