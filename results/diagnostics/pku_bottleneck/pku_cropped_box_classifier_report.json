@@ -1,0 +1,111 @@
+{
+  "protocol": "PKU train_real cropped defect_boxes (+20% / min 8px context pad, 128x128) -> unseen PKU val templates (test split untouched)",
+  "n_train_boxes": 1838,
+  "n_val_boxes": 567,
+  "n_train_templates": 6,
+  "n_val_templates": 2,
+  "frozen_resnet18_linear_probe": {
+    "box_accuracy": 0.7284,
+    "box_6class_macro_f1": 0.7011,
+    "box_5trace_macro_f1": 0.6428,
+    "board_vote_6class_macro_f1": 0.7293,
+    "board_vote_5trace_macro_f1": 0.6751,
+    "per_class_box": [
+      {
+        "class": "missing hole",
+        "support": 134,
+        "precision": 0.9853,
+        "recall": 1.0,
+        "f1": 0.9926
+      },
+      {
+        "class": "mousebite",
+        "support": 99,
+        "precision": 0.59,
+        "recall": 0.596,
+        "f1": 0.593
+      },
+      {
+        "class": "open",
+        "support": 94,
+        "precision": 0.8211,
+        "recall": 0.8298,
+        "f1": 0.8254
+      },
+      {
+        "class": "short",
+        "support": 52,
+        "precision": 0.5195,
+        "recall": 0.7692,
+        "f1": 0.6202
+      },
+      {
+        "class": "spur",
+        "support": 99,
+        "precision": 0.6216,
+        "recall": 0.4646,
+        "f1": 0.5318
+      },
+      {
+        "class": "spurious copper",
+        "support": 89,
+        "precision": 0.6588,
+        "recall": 0.6292,
+        "f1": 0.6437
+      }
+    ]
+  },
+  "finetuned_resnet18_cnn_12ep": {
+    "box_accuracy": 0.9894,
+    "box_6class_macro_f1": 0.9874,
+    "box_5trace_macro_f1": 0.9849,
+    "board_vote_6class_macro_f1": 0.9883,
+    "board_vote_5trace_macro_f1": 0.9859,
+    "per_class_box": [
+      {
+        "class": "missing hole",
+        "support": 134,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "class": "mousebite",
+        "support": 99,
+        "precision": 0.9898,
+        "recall": 0.9798,
+        "f1": 0.9848
+      },
+      {
+        "class": "open",
+        "support": 94,
+        "precision": 1.0,
+        "recall": 0.9894,
+        "f1": 0.9947
+      },
+      {
+        "class": "short",
+        "support": 52,
+        "precision": 1.0,
+        "recall": 0.9423,
+        "f1": 0.9703
+      },
+      {
+        "class": "spur",
+        "support": 99,
+        "precision": 0.9612,
+        "recall": 1.0,
+        "f1": 0.9802
+      },
+      {
+        "class": "spurious copper",
+        "support": 89,
+        "precision": 0.9889,
+        "recall": 1.0,
+        "f1": 0.9944
+      }
+    ]
+  },
+  "verdict": "VISUAL SIGNAL EXISTS IN PIXELS (Cropped 5-trace Macro-F1 = 0.9849 on unseen val templates): a simple cropped-box classifier separates the five copper trace classes cleanly across unseen layouts, indicating the bottleneck is the full-board VLM representation rather than ambiguous labels.",
+  "elapsed_seconds": 59.6
+}

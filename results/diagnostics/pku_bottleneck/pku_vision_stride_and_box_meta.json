@@ -1,0 +1,8 @@
+{
+  "model_id": "Qwen/Qwen3.5-2B",
+  "patch_size": 16,
+  "spatial_merge_size": 2,
+  "effective_stride_px": 32,
+  "box_field_used": "defect_boxes",
+  "n_pku_boxes_audited": 2823
+}

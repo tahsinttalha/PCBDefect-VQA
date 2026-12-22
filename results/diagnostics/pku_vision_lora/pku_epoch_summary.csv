@@ -1,0 +1,4 @@
+epoch,mean_train_loss,pku_val_loss,is_best,epoch_minutes
+1,0.8487,0.8493,True,22.21
+2,0.6305,0.5217,True,21.53
+3,0.549,0.5161,True,21.51

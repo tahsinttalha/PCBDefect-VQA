@@ -1,0 +1,59 @@
+{
+  "split_counts": {
+    "train_full": {
+      "raw": 3813,
+      "active": 3813,
+      "eval_exclude": 0
+    },
+    "val": {
+      "raw": 510,
+      "active": 510,
+      "eval_exclude": 0
+    },
+    "test": {
+      "raw": 543,
+      "active": 543,
+      "eval_exclude": 0
+    }
+  },
+  "excluded_by_source": {},
+  "rare7_classes": {
+    "bent pin": 35,
+    "burnt component": 6,
+    "damaged component": 15,
+    "extra component": 20,
+    "insufficient solder": 29,
+    "misaligned component": 9,
+    "surface contamination": 27
+  },
+  "common14_classes": {
+    "clean": 669,
+    "defective solder joint": 75,
+    "excessive solder": 98,
+    "melted solder": 108,
+    "missing component": 63,
+    "missing hole": 174,
+    "mousebite": 447,
+    "open": 451,
+    "pin-hole": 192,
+    "short": 350,
+    "solder spike": 73,
+    "spur": 425,
+    "spurious copper": 407,
+    "surface scratch": 61
+  },
+  "source_train_majority_constants": {
+    "Amazon-VisA": "clean",
+    "SolDef_AI": "defective solder joint",
+    "PKU-Market-PCB": "missing hole",
+    "DeepPCB": "mousebite, open, pin-hole, short, spur, spurious copper"
+  },
+  "source_test_majority_constants": {
+    "Amazon-VisA": "clean",
+    "SolDef_AI": "clean",
+    "PKU-Market-PCB": "spurious copper",
+    "DeepPCB": "mousebite, open, pin-hole, short, spur, spurious copper"
+  },
+  "min_groups_for_ci": 10,
+  "t4_protocol_note": "All main and per-source Tier 4 parse rates use the locked 96-token cap; DeepPCB reaches 42/42 (100.0%) at 224 tokens (Stage 1 Probe A)."
+}

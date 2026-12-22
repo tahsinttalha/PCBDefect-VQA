@@ -1,0 +1,115 @@
+{
+  "Run1_FrozenVision_512px": {
+    "seen_train_sample": {
+      "n_boards": 180,
+      "greedy_exact_match": 0.3111,
+      "greedy_6class_macro_f1": 0.2044,
+      "mean_ovr_auroc_all6": 0.7234,
+      "mean_ovr_auroc_5traces": 0.6702,
+      "greedy_pred_counts": {
+        "spur": 152,
+        "missing hole": 28
+      },
+      "per_class": [
+        {
+          "class": "missing hole",
+          "support": 30,
+          "greedy_pred": 28,
+          "greedy_f1": 0.8966,
+          "ovr_auroc": 0.9896
+        },
+        {
+          "class": "mousebite",
+          "support": 30,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.5638
+        },
+        {
+          "class": "open",
+          "support": 30,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.688
+        },
+        {
+          "class": "short",
+          "support": 30,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.6533
+        },
+        {
+          "class": "spur",
+          "support": 30,
+          "greedy_pred": 152,
+          "greedy_f1": 0.3297,
+          "ovr_auroc": 0.7393
+        },
+        {
+          "class": "spurious copper",
+          "support": 30,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.7067
+        }
+      ]
+    },
+    "unseen_val": {
+      "n_boards": 218,
+      "greedy_exact_match": 0.3028,
+      "greedy_6class_macro_f1": 0.1869,
+      "mean_ovr_auroc_all6": 0.6359,
+      "mean_ovr_auroc_5traces": 0.5758,
+      "greedy_pred_counts": {
+        "spur": 188,
+        "missing hole": 30
+      },
+      "per_class": [
+        {
+          "class": "missing hole",
+          "support": 45,
+          "greedy_pred": 30,
+          "greedy_f1": 0.8,
+          "ovr_auroc": 0.9359
+        },
+        {
+          "class": "mousebite",
+          "support": 44,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.5914
+        },
+        {
+          "class": "open",
+          "support": 36,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.625
+        },
+        {
+          "class": "short",
+          "support": 23,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.528
+        },
+        {
+          "class": "spur",
+          "support": 36,
+          "greedy_pred": 188,
+          "greedy_f1": 0.3214,
+          "ovr_auroc": 0.6207
+        },
+        {
+          "class": "spurious copper",
+          "support": 34,
+          "greedy_pred": 0,
+          "greedy_f1": 0.0,
+          "ovr_auroc": 0.5141
+        }
+      ]
+    },
+    "elapsed_seconds": 271.9
+  }
+}

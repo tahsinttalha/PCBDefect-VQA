@@ -1,0 +1,7 @@
+class,support,predicted,tp,fp,fn,precision,recall,f1
+missing hole,39,38,38,0,1,1.0,0.9744,0.987
+mousebite,44,0,0,0,44,0.0,0.0,0.0
+open,44,195,44,151,0,0.2256,1.0,0.3682
+short,22,0,0,0,22,0.0,0.0,0.0
+spur,39,0,0,0,39,0.0,0.0,0.0
+spurious copper,45,0,0,0,45,0.0,0.0,0.0

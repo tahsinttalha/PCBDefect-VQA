@@ -1,0 +1,7 @@
+class,support,precision,recall,f1
+missing hole,134,1.0,1.0,1.0
+mousebite,99,0.9898,0.9798,0.9848
+open,94,1.0,0.9894,0.9947
+short,52,1.0,0.9423,0.9703
+spur,99,0.9612,1.0,0.9802
+spurious copper,89,0.9889,1.0,0.9944

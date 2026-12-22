@@ -1,0 +1,7 @@
+class,support_boxes,pooled_oof_probe_f1,pooled_oof_cnn_f1
+missing hole,457,0.9679,0.9967
+mousebite,449,0.6155,0.9687
+open,423,0.814,0.9763
+short,273,0.7191,0.9632
+spur,436,0.5184,0.9682
+spurious copper,367,0.6819,0.9769

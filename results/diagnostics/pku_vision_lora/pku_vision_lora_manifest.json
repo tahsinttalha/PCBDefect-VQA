@@ -1,0 +1,108 @@
+{
+  "experiment": "Option1_PKU_VisionLoRA_Proof_and_768px_StressCheck",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "max_image_edge": 768,
+  "epochs": 3,
+  "best_epoch": 3,
+  "best_pku_val_loss": 0.5161,
+  "vision_encoder_lora": true,
+  "vision_lr": 0.0001,
+  "llm_proj_lr": 0.0002,
+  "stress_test_768px_t4": {
+    "max_local_tokens_tested": 678,
+    "vision_grad_verified": true,
+    "peak_vram_gb_by_gpu": {
+      "0": 7.459,
+      "1": 7.459
+    }
+  },
+  "pku_train_peak_vram_gb_by_gpu": {
+    "0": 6.881,
+    "1": 6.881
+  },
+  "total_elapsed_minutes": 68.03,
+  "pku_metrics": {
+    "n_test_boards": 233,
+    "parse_rate": 1.0,
+    "exact_match_accuracy": 0.3519,
+    "pku_6class_macro_f1": 0.2259,
+    "pku_6class_micro_f1": 0.3519,
+    "comparison_baselines": {
+      "blind_constant_pku_micro_f1": 0.1931,
+      "run1_frozen_vision_pku_micro_f1": 0.3004,
+      "run1_frozen_vision_pku_6class_macro_f1": 0.2016
+    },
+    "predicted_label_counts": {
+      "open": 195,
+      "missing hole": 38
+    },
+    "per_class": [
+      {
+        "class": "missing hole",
+        "support": 39,
+        "predicted": 38,
+        "tp": 38,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9744,
+        "f1": 0.987
+      },
+      {
+        "class": "mousebite",
+        "support": 44,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 44,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "open",
+        "support": 44,
+        "predicted": 195,
+        "tp": 44,
+        "fp": 151,
+        "fn": 0,
+        "precision": 0.2256,
+        "recall": 1.0,
+        "f1": 0.3682
+      },
+      {
+        "class": "short",
+        "support": 22,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "spur",
+        "support": 39,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 39,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "spurious copper",
+        "support": 45,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 45,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  }
+}
