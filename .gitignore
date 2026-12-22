@@ -4,6 +4,30 @@ PKU-Market-PCB/
 Amazon-VisA/
 SolDef_AI/
 augmented_train/
+
+# Exclude archives, model weights, embeddings, and large caches
+*.zip
+*.tar.gz
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.npz
+tokenizer.json
+checkpoints/
+best_adapter/
+best_pku_vision_adapter/
+
+# Python / Jupyter
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
 .ipynb_checkpoints/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
