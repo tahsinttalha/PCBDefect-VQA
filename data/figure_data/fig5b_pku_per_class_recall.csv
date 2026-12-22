@@ -1,0 +1,31 @@
+model,class,support,pred_count,tp,fp,fn,precision,recall,f1
+lora_internvl3_5_2b,missing hole,39,0,0,0,39,0.0,0.0,0.0
+lora_internvl3_5_2b,mousebite,44,0,0,0,44,0.0,0.0,0.0
+lora_internvl3_5_2b,open,44,233,44,189,0,0.1888,1.0,0.3177
+lora_internvl3_5_2b,short,22,0,0,0,22,0.0,0.0,0.0
+lora_internvl3_5_2b,spur,39,0,0,0,39,0.0,0.0,0.0
+lora_internvl3_5_2b,spurious copper,45,0,0,0,45,0.0,0.0,0.0
+lora_qwen35_2b,missing hole,39,32,32,0,7,1.0,0.8205,0.9014
+lora_qwen35_2b,mousebite,44,0,0,0,44,0.0,0.0,0.0
+lora_qwen35_2b,open,44,0,0,0,44,0.0,0.0,0.0
+lora_qwen35_2b,short,22,0,0,0,22,0.0,0.0,0.0
+lora_qwen35_2b,spur,39,201,39,162,0,0.194,1.0,0.325
+lora_qwen35_2b,spurious copper,45,0,0,0,45,0.0,0.0,0.0
+lora_qwen35_2b_seed123,missing hole,39,38,32,6,7,0.8421,0.8205,0.8312
+lora_qwen35_2b_seed123,mousebite,44,0,0,0,44,0.0,0.0,0.0
+lora_qwen35_2b_seed123,open,44,189,41,148,3,0.2169,0.9318,0.3519
+lora_qwen35_2b_seed123,short,22,0,0,0,22,0.0,0.0,0.0
+lora_qwen35_2b_seed123,spur,39,6,1,5,38,0.1667,0.0256,0.0444
+lora_qwen35_2b_seed123,spurious copper,45,0,0,0,45,0.0,0.0,0.0
+lora_qwen3_vl_2b,missing hole,39,15,15,0,24,1.0,0.3846,0.5556
+lora_qwen3_vl_2b,mousebite,44,0,0,0,44,0.0,0.0,0.0
+lora_qwen3_vl_2b,open,44,0,0,0,44,0.0,0.0,0.0
+lora_qwen3_vl_2b,short,22,0,0,0,22,0.0,0.0,0.0
+lora_qwen3_vl_2b,spur,39,218,39,179,0,0.1789,1.0,0.3035
+lora_qwen3_vl_2b,spurious copper,45,0,0,0,45,0.0,0.0,0.0
+lora_smolvlm2_2_2b,missing hole,39,0,0,0,39,0.0,0.0,0.0
+lora_smolvlm2_2_2b,mousebite,44,0,0,0,44,0.0,0.0,0.0
+lora_smolvlm2_2_2b,open,44,233,44,189,0,0.1888,1.0,0.3177
+lora_smolvlm2_2_2b,short,22,0,0,0,22,0.0,0.0,0.0
+lora_smolvlm2_2_2b,spur,39,0,0,0,39,0.0,0.0,0.0
+lora_smolvlm2_2_2b,spurious copper,45,0,0,0,45,0.0,0.0,0.0

@@ -1,0 +1,22 @@
+class,train_real_count,bucket
+burnt component,6,Rare-7
+misaligned component,9,Rare-7
+damaged component,15,Rare-7
+extra component,20,Rare-7
+surface contamination,27,Rare-7
+insufficient solder,29,Rare-7
+bent pin,35,Rare-7
+surface scratch,61,Common-14
+missing component,63,Common-14
+solder spike,73,Common-14
+defective solder joint,75,Common-14
+excessive solder,98,Common-14
+melted solder,108,Common-14
+missing hole,174,Common-14
+pin-hole,192,Common-14
+short,350,Common-14
+spurious copper,407,Common-14
+spur,425,Common-14
+mousebite,447,Common-14
+open,451,Common-14
+clean,669,clean

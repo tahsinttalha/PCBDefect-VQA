@@ -1,0 +1,6 @@
+model,model_label,deeppcb_t4_act21_96,deeppcb_contra_t2_t4_96,deeppcb_t4_act21_224,deeppcb_contra_t2_t4_224
+lora_internvl3_5_2b,InternVL3.5-2B* (448px),0.7215,42,0.8577,0
+lora_qwen35_2b,Qwen3.5-2B (s42),0.5822,41,0.5822,41
+lora_qwen35_2b_seed123,Qwen3.5-2B (s123),0.6644,35,0.8617,5
+lora_qwen3_vl_2b,Qwen3-VL-2B (s42),0.7776,33,0.8582,9
+lora_smolvlm2_2_2b,SmolVLM2-2.2B* (384px),0.3215,17,0.7651,19

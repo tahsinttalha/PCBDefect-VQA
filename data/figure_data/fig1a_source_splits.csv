@@ -1,0 +1,5 @@
+source_dataset,train_real,val,test,excluded_cad_refs
+Amazon-VisA,875,188,188,0
+SolDef_AI,277,71,80,0
+PKU-Market-PCB,931,218,233,0
+DeepPCB,327,33,42,0

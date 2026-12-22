@@ -1,0 +1,5 @@
+portable_path,source_dataset,tier,question,answer,active_regions
+PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_2_600.jpg,PKU-Market-PCB,T1,Does this PCB image contain any defect? Answer exactly Yes or No.,Yes,
+PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_2_600.jpg,PKU-Market-PCB,T2,"List all defect types visible on this PCB from the canonical 21-class taxonomy (comma-separated, or 'clean').",open,
+PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_2_600.jpg,PKU-Market-PCB,T3,"Which 3×3 grid regions contain defects? Use row-major names (e.g., top-left, centre) or 'none'.",top-left,top-left
+PKU-Market-PCB/train/images/rotation_90_light_07_open_circuit_03_2_600.jpg,PKU-Market-PCB,T4,"For each defect type present, give its canonical name followed by a colon and its electrical/mechanical impact (or 'clean').",open: An unintended break or gap in a copper trace that interrupts electrical continuity along the circuit path.,

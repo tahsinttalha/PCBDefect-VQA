@@ -1,0 +1,6 @@
+subset,label,seed_42,seed_123,always_centre_baseline
+All_Test_543,Overall Jaccard,0.3518,0.4838,0.2893
+Amazon-VisA_188,VisA,0.5667,0.6,0.5167
+SolDef_AI_80,SolDef,0.7191,0.75,0.7191
+PKU-Market-PCB_233,PKU,0.2071,0.3698,0.1414
+DeepPCB_42,DeepPCB,0.3757,0.6077,0.2322

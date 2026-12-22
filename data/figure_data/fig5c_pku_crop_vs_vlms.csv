@@ -1,0 +1,8 @@
+model_label,pku_6class_macro_f1
+SmolVLM2-2.2B* (384px),0.0529
+InternVL3.5-2B* (448px),0.0529
+Qwen3.5-2B (s42),0.2044
+Qwen3-VL-2B (s42),0.1432
+Qwen3.5-2B (s123),0.2046
+8-fold LOTO CNN† (oracle boxes),0.975
+Crop Cls. Ref.‡ (prior CV),0.985

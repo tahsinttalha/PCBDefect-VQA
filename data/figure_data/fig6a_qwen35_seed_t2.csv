@@ -1,0 +1,6 @@
+metric,metric_key,seed_42,seed_123
+Macro-21,t2_macro21,0.5034,0.5719
+Macro-20,t2_macro20_def,0.4845,0.558
+Rare-7,t2_rare7_macro,0.3905,0.4262
+Comm-14,t2_comm14_macro,0.5598,0.6447
+Micro-21,t2_micro21,0.6184,0.6422

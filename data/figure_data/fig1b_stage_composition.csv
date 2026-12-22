@@ -1,0 +1,5 @@
+stage,train_real,val,test
+Bare-PCB (synthetic/template),931,218,233
+Bare-PCB (linear-scan),327,33,42
+Assembled PCB (unit-level),875,188,188
+Solder-Joint (close-up),277,71,80
