@@ -1,0 +1,87 @@
+{
+  "hard_audit": {
+    "path_overlap": {
+      "train_vs_val": 0,
+      "train_vs_test": 0,
+      "val_vs_test": 0
+    },
+    "group_overlap": {
+      "train_vs_val": 0,
+      "train_vs_test": 0,
+      "val_vs_test": 0
+    },
+    "md5_overlap": {
+      "train_real_vs_val": 0,
+      "train_real_vs_test": 0,
+      "val_vs_test": 0
+    }
+  },
+  "test_vs_train_by_source": [
+    {
+      "source_dataset": "PKU-Market-PCB",
+      "n_boards": 233,
+      "max_cos": 0.9257,
+      "median_cos": 0.8199,
+      "ge_0.95": 0,
+      "ge_0.98": 0
+    },
+    {
+      "source_dataset": "SolDef_AI",
+      "n_boards": 80,
+      "max_cos": 0.9462,
+      "median_cos": 0.8634,
+      "ge_0.95": 0,
+      "ge_0.98": 0
+    },
+    {
+      "source_dataset": "DeepPCB",
+      "n_boards": 88,
+      "max_cos": 0.904,
+      "median_cos": 0.8136,
+      "ge_0.95": 0,
+      "ge_0.98": 0
+    },
+    {
+      "source_dataset": "Amazon-VisA",
+      "n_boards": 188,
+      "max_cos": 0.9857,
+      "median_cos": 0.968,
+      "ge_0.95": 183,
+      "ge_0.98": 14
+    }
+  ],
+  "val_vs_train_by_source": [
+    {
+      "source_dataset": "PKU-Market-PCB",
+      "n_boards": 218,
+      "max_cos": 0.8924,
+      "median_cos": 0.8175,
+      "ge_0.95": 0,
+      "ge_0.98": 0
+    },
+    {
+      "source_dataset": "SolDef_AI",
+      "n_boards": 71,
+      "max_cos": 0.9467,
+      "median_cos": 0.913,
+      "ge_0.95": 0,
+      "ge_0.98": 0
+    },
+    {
+      "source_dataset": "DeepPCB",
+      "n_boards": 77,
+      "max_cos": 0.8439,
+      "median_cos": 0.6872,
+      "ge_0.95": 0,
+      "ge_0.98": 0
+    },
+    {
+      "source_dataset": "Amazon-VisA",
+      "n_boards": 188,
+      "max_cos": 0.9829,
+      "median_cos": 0.9684,
+      "ge_0.95": 176,
+      "ge_0.98": 11
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "val_tuned_regularisation": {
+    "resnet50_t1_l2": 0.1,
+    "resnet50_t1_val_auc": 0.958,
+    "resnet50_cls21_l2": 0.05,
+    "resnet50_cls21_val_mf1": 0.4149,
+    "dinov2_t1_l2": 0.01,
+    "dinov2_t1_val_auc": 0.9573,
+    "dinov2_cls21_l2": 0.01,
+    "dinov2_cls21_val_mf1": 0.397
+  },
+  "dinov2_domain_baseline_check": [
+    {
+      "source_dataset": "PKU-Market-PCB",
+      "train_diffgrp_median": 0.9443,
+      "test_to_train_median": 0.951,
+      "delta_test_minus_train": 0.0067,
+      "test_max": 0.972
+    },
+    {
+      "source_dataset": "SolDef_AI",
+      "train_diffgrp_median": 0.9312,
+      "test_to_train_median": 0.9051,
+      "delta_test_minus_train": -0.0261,
+      "test_max": 0.9602
+    },
+    {
+      "source_dataset": "DeepPCB",
+      "train_diffgrp_median": 0.8071,
+      "test_to_train_median": 0.8814,
+      "delta_test_minus_train": 0.0743,
+      "test_max": 0.951
+    },
+    {
+      "source_dataset": "Amazon-VisA",
+      "train_diffgrp_median": 0.9851,
+      "test_to_train_median": 0.9842,
+      "delta_test_minus_train": -0.0009,
+      "test_max": 0.995
+    }
+  ],
+  "headline_and_subset_baselines": [
+    {
+      "Model": "Source-Metadata Prior",
+      "Subset": "All Test (589)",
+      "N": 589,
+      "T1_Acc": 0.7827,
+      "T1_F1": 0.8177,
+      "T1_AUC": 0.8596,
+      "Cls_Acc": 0.3905,
+      "Cls_MacroF1_Present": 0.0652
+    },
+    {
+      "Model": "Source-Metadata Prior",
+      "Subset": "Without VisA (401)",
+      "N": 401,
+      "T1_Acc": 0.8304,
+      "T1_F1": 0.8941,
+      "T1_AUC": 0.8835,
+      "Cls_Acc": 0.2544,
+      "Cls_MacroF1_Present": 0.101
+    },
+    {
+      "Model": "Source-Metadata Prior",
+      "Subset": "Confound-Free T1: SolDef+VisA (268)",
+      "N": 268,
+      "T1_Acc": 0.6791,
+      "T1_F1": 0.5567,
+      "T1_AUC": 0.6524,
+      "Cls_Acc": 0.541,
+      "Cls_MacroF1_Present": 0.0785
+    },
+    {
+      "Model": "10-Feat Capture Signature",
+      "Subset": "All Test (589)",
+      "N": 589,
+      "T1_Acc": 0.7997,
+      "T1_F1": 0.8475,
+      "T1_AUC": 0.8963,
+      "Cls_Acc": 0.1715,
+      "Cls_MacroF1_Present": 0.1249
+    },
+    {
+      "Model": "10-Feat Capture Signature",
+      "Subset": "Without VisA (401)",
+      "N": 401,
+      "T1_Acc": 0.9127,
+      "T1_F1": 0.9483,
+      "T1_AUC": 0.9661,
+      "Cls_Acc": 0.2219,
+      "Cls_MacroF1_Present": 0.1795
+    },
+    {
+      "Model": "10-Feat Capture Signature",
+      "Subset": "Confound-Free T1: SolDef+VisA (268)",
+      "N": 268,
+      "T1_Acc": 0.5784,
+      "T1_F1": 0.5022,
+      "T1_AUC": 0.6077,
+      "Cls_Acc": 0.1045,
+      "Cls_MacroF1_Present": 0.1052
+    },
+    {
+      "Model": "ResNet-50 Real (Val-Tuned)",
+      "Subset": "All Test (589)",
+      "N": 589,
+      "T1_Acc": 0.8642,
+      "T1_F1": 0.8964,
+      "T1_AUC": 0.9385,
+      "Cls_Acc": 0.4346,
+      "Cls_MacroF1_Present": 0.3343
+    },
+    {
+      "Model": "ResNet-50 Real (Val-Tuned)",
+      "Subset": "Without VisA (401)",
+      "N": 401,
+      "T1_Acc": 0.8728,
+      "T1_F1": 0.9221,
+      "T1_AUC": 0.9314,
+      "Cls_Acc": 0.3416,
+      "Cls_MacroF1_Present": 0.3517
+    },
+    {
+      "Model": "ResNet-50 Real (Val-Tuned)",
+      "Subset": "Confound-Free T1: SolDef+VisA (268)",
+      "N": 268,
+      "T1_Acc": 0.8134,
+      "T1_F1": 0.7863,
+      "T1_AUC": 0.8878,
+      "Cls_Acc": 0.6082,
+      "Cls_MacroF1_Present": 0.395
+    },
+    {
+      "Model": "ResNet-50 Hybrid (Val-Tuned)",
+      "Subset": "All Test (589)",
+      "N": 589,
+      "T1_Acc": 0.8608,
+      "T1_F1": 0.8954,
+      "T1_AUC": 0.9271,
+      "Cls_Acc": 0.4448,
+      "Cls_MacroF1_Present": 0.3696
+    },
+    {
+      "Model": "ResNet-50 Hybrid (Val-Tuned)",
+      "Subset": "Without VisA (401)",
+      "N": 401,
+      "T1_Acc": 0.8628,
+      "T1_F1": 0.9168,
+      "T1_AUC": 0.9169,
+      "Cls_Acc": 0.3392,
+      "Cls_MacroF1_Present": 0.3436
+    },
+    {
+      "Model": "ResNet-50 Hybrid (Val-Tuned)",
+      "Subset": "Confound-Free T1: SolDef+VisA (268)",
+      "N": 268,
+      "T1_Acc": 0.8022,
+      "T1_F1": 0.7888,
+      "T1_AUC": 0.8736,
+      "Cls_Acc": 0.6231,
+      "Cls_MacroF1_Present": 0.4451
+    },
+    {
+      "Model": "facebook/dinov2-small Real (Val-Tuned)",
+      "Subset": "All Test (589)",
+      "N": 589,
+      "T1_Acc": 0.8812,
+      "T1_F1": 0.9096,
+      "T1_AUC": 0.956,
+      "Cls_Acc": 0.4007,
+      "Cls_MacroF1_Present": 0.3054
+    },
+    {
+      "Model": "facebook/dinov2-small Real (Val-Tuned)",
+      "Subset": "Without VisA (401)",
+      "N": 401,
+      "T1_Acc": 0.9102,
+      "T1_F1": 0.9456,
+      "T1_AUC": 0.9605,
+      "Cls_Acc": 0.3516,
+      "Cls_MacroF1_Present": 0.3317
+    },
+    {
+      "Model": "facebook/dinov2-small Real (Val-Tuned)",
+      "Subset": "Confound-Free T1: SolDef+VisA (268)",
+      "N": 268,
+      "T1_Acc": 0.7948,
+      "T1_F1": 0.7577,
+      "T1_AUC": 0.9013,
+      "Cls_Acc": 0.4963,
+      "Cls_MacroF1_Present": 0.3491
+    }
+  ],
+  "within_source_baselines": [
+    {
+      "Source": "PKU-Market-PCB",
+      "Classes": 6,
+      "Test_N": 233,
+      "Model": "10-Feat Capture Signature",
+      "Within_T1_Acc": 1.0,
+      "Within_T1_AUC": null,
+      "Within_Cls_Acc": 0.1588,
+      "Within_Cls_MacroF1": 0.1246
+    },
+    {
+      "Source": "PKU-Market-PCB",
+      "Classes": 6,
+      "Test_N": 233,
+      "Model": "ResNet-50 Real",
+      "Within_T1_Acc": 1.0,
+      "Within_T1_AUC": null,
+      "Within_Cls_Acc": 0.133,
+      "Within_Cls_MacroF1": 0.1307
+    },
+    {
+      "Source": "PKU-Market-PCB",
+      "Classes": 6,
+      "Test_N": 233,
+      "Model": "facebook/dinov2-small Real",
+      "Within_T1_Acc": 1.0,
+      "Within_T1_AUC": null,
+      "Within_Cls_Acc": 0.1888,
+      "Within_Cls_MacroF1": 0.1692
+    },
+    {
+      "Source": "SolDef_AI",
+      "Classes": 5,
+      "Test_N": 80,
+      "Model": "10-Feat Capture Signature",
+      "Within_T1_Acc": 0.6625,
+      "Within_T1_AUC": 0.8647,
+      "Within_Cls_Acc": 0.3625,
+      "Within_Cls_MacroF1": 0.3286
+    },
+    {
+      "Source": "SolDef_AI",
+      "Classes": 5,
+      "Test_N": 80,
+      "Model": "ResNet-50 Real",
+      "Within_T1_Acc": 0.7875,
+      "Within_T1_AUC": 0.8269,
+      "Within_Cls_Acc": 0.6125,
+      "Within_Cls_MacroF1": 0.5343
+    },
+    {
+      "Source": "SolDef_AI",
+      "Classes": 5,
+      "Test_N": 80,
+      "Model": "facebook/dinov2-small Real",
+      "Within_T1_Acc": 0.7875,
+      "Within_T1_AUC": 0.8155,
+      "Within_Cls_Acc": 0.5875,
+      "Within_Cls_MacroF1": 0.5228
+    },
+    {
+      "Source": "DeepPCB",
+      "Classes": 6,
+      "Test_N": 88,
+      "Model": "10-Feat Capture Signature",
+      "Within_T1_Acc": 1.0,
+      "Within_T1_AUC": 1.0,
+      "Within_Cls_Acc": 0.7955,
+      "Within_Cls_MacroF1": 0.3731
+    },
+    {
+      "Source": "DeepPCB",
+      "Classes": 6,
+      "Test_N": 88,
+      "Model": "ResNet-50 Real",
+      "Within_T1_Acc": 0.75,
+      "Within_T1_AUC": 0.8587,
+      "Within_Cls_Acc": 0.6023,
+      "Within_Cls_MacroF1": 0.2379
+    },
+    {
+      "Source": "DeepPCB",
+      "Classes": 6,
+      "Test_N": 88,
+      "Model": "facebook/dinov2-small Real",
+      "Within_T1_Acc": 0.8523,
+      "Within_T1_AUC": 0.9451,
+      "Within_Cls_Acc": 0.6591,
+      "Within_Cls_MacroF1": 0.2465
+    },
+    {
+      "Source": "Amazon-VisA",
+      "Classes": 10,
+      "Test_N": 188,
+      "Model": "10-Feat Capture Signature",
+      "Within_T1_Acc": 0.766,
+      "Within_T1_AUC": 0.7181,
+      "Within_Cls_Acc": 0.266,
+      "Within_Cls_MacroF1": 0.1625
+    },
+    {
+      "Source": "Amazon-VisA",
+      "Classes": 10,
+      "Test_N": 188,
+      "Model": "ResNet-50 Real",
+      "Within_T1_Acc": 0.8617,
+      "Within_T1_AUC": 0.9302,
+      "Within_Cls_Acc": 0.7287,
+      "Within_Cls_MacroF1": 0.3826
+    },
+    {
+      "Source": "Amazon-VisA",
+      "Classes": 10,
+      "Test_N": 188,
+      "Model": "facebook/dinov2-small Real",
+      "Within_T1_Acc": 0.883,
+      "Within_T1_AUC": 0.9478,
+      "Within_Cls_Acc": 0.734,
+      "Within_Cls_MacroF1": 0.3852
+    }
+  ],
+  "pku_leave_templates_out_5x2": {
+    "chance_acc": 0.1667,
+    "resnet50_acc_mean": 0.1837,
+    "resnet50_acc_std": 0.0218,
+    "resnet50_mf1_mean": 0.1521,
+    "resnet50_mf1_std": 0.0227,
+    "dinov2_acc_mean": 0.1856,
+    "dinov2_acc_std": 0.0208,
+    "dinov2_mf1_mean": 0.1518,
+    "dinov2_mf1_std": 0.0245
+  },
+  "rare_class_protocol": {
+    "definition": "Classes with < 40 real training boards (defined strictly on Train split; zero Test peeking).",
+    "rare_classes_train_lt40": [
+      "bent pin",
+      "burnt component",
+      "damaged component",
+      "excessive solder",
+      "extra component",
+      "insufficient solder",
+      "misaligned component",
+      "surface contamination"
+    ],
+    "pooled_rare_14way_definition": "Macro-F1 over 13 common classes (>=40 Train) plus 1 pooled RARE_POOLED bucket containing all 8 rare classes.",
+    "rare_8_mean_f1_definition": "Unweighted mean of the 8 individual test F1 scores for the train-defined rare classes.",
+    "resnet50_real_only": {
+      "full_21_mf1": 0.3343,
+      "pooled_14_mf1": 0.3784,
+      "rare_8_mean_f1": 0.2927,
+      "common_13_mean_f1": 0.3598
+    },
+    "resnet50_hybrid": {
+      "full_21_mf1": 0.3696,
+      "pooled_14_mf1": 0.3957,
+      "rare_8_mean_f1": 0.3567,
+      "common_13_mean_f1": 0.3775
+    },
+    "group_clustered_bootstrap_2000_ci95": {
+      "n_test_groups": 200,
+      "full_21_mf1": {
+        "real_ci95": [
+          0.2418,
+          0.3708
+        ],
+        "hyb_ci95": [
+          0.2681,
+          0.4127
+        ],
+        "diff_ci95": [
+          -0.0011,
+          0.0711
+        ]
+      },
+      "pooled_14_mf1": {
+        "real_ci95": [
+          0.2723,
+          0.4309
+        ],
+        "hyb_ci95": [
+          0.2863,
+          0.4485
+        ],
+        "diff_ci95": [
+          -0.0009,
+          0.0376
+        ]
+      },
+      "rare_8_mean_f1": {
+        "real_ci95": [
+          0.1711,
+          0.3514
+        ],
+        "hyb_ci95": [
+          0.2063,
+          0.4483
+        ],
+        "diff_ci95": [
+          -0.0233,
+          0.1522
+        ]
+      }
+    },
+    "augmentation_conclusion": "Statistically null on frozen ResNet-50 linear probes (all 95% group-clustered diff CIs span 0); optical augmentations retained strictly as a Train-only option for end-to-end VLM fine-tuning ablations."
+  }
+}

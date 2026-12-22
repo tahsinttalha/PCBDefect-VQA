@@ -1,0 +1,49 @@
+{
+  "dataset_name": "PCBDefect-VQA-v3.0",
+  "release_file": "pcbdefect_vqa_v3_release.json",
+  "real_images": 3945,
+  "real_qa_pairs": 15780,
+  "train_augmentations": 1403,
+  "total_images": 5348,
+  "total_qa_pairs": 21392,
+  "splits_real": {
+    "train": 2802,
+    "val": 554,
+    "test": 589
+  },
+  "splits_total": {
+    "train": 4205,
+    "val": 554,
+    "test": 589
+  },
+  "split_protocol": {
+    "PKU-Market-PCB": "Template-disjoint by base board ID (6 train / 2 val / 2 test templates)",
+    "SolDef_AI": "Session-disjoint by <=60s single-linkage time bursts + cosine>=0.95 merge (33 clusters)",
+    "DeepPCB": "Batch-disjoint by groupXXXXX (4 official test-only groups in test, 2 in val, 5 in train)",
+    "Amazon-VisA": "Stratified same-board-type protocol (pcb4 hosts 5 exclusive rare classes)"
+  },
+  "distinct_prompt_templates": 4,
+  "human_audit_boards": 160,
+  "independent_annotators": 4,
+  "benchmark_disclosures": {
+    "pku_provenance": "PKU-Market-PCB contains photographed bare PCBs with Photoshop-synthesised defects (Huang & Wei, 2019) and provider-supplied rotations (154/233 test images carry rotation tags). All 10 base templates are strictly disjoint (6 Train / 2 Val / 2 Test; 0 pHash <=6 leaks).",
+    "deeppcb_tier1_confound": "DeepPCB clean boards are binarised CAD templates (_temp) while defective boards are captured scans (_test); a 10-feature capture-signature probe achieves 1.0000 Tier 1 AUC without defect inspection. DeepPCB is therefore excluded from Confound-Free Tier 1 reporting and evaluated strictly on within-source defect classification, localisation, and reasoning.",
+    "pku_tier1_confound": "PKU-Market-PCB contains 0 clean boards (39.6% of Test is trivially positive). Confound-Free Tier 1 screening is therefore reported strictly on SolDef_AI + Amazon-VisA (268 test boards) alongside per-source breakdowns.",
+    "visa_protocol": "Amazon-VisA (31.9% of Test) uses a fixed-camera same-board-type stratified split because pcb4 exclusively hosts 5 rare defect classes; Train->Train and Test->Train similarity are both ~0.968 (camera homogeneity). All headline metrics are reported both with and without Amazon-VisA.",
+    "single_label_cls21_rule": "For linear-probe Cls21 diagnostics, multi-defect boards map to their deterministic primary_class (highest-priority/first canonical defect label); VLM evaluation on Tiers 2-4 uses full multi-label set F1.",
+    "rare_class_rule": "Rare classes are defined strictly on the Train split (< 40 real training boards; 8 classes), avoiding post-hoc test selection.",
+    "augmentation_note": "On frozen ResNet-50 linear probes under group-clustered 2,000-bootstrap CIs, adding the 1,403 Train-only optical augmentations yields a statistically null effect; any v2 random-split augmentation gains are superseded.",
+    "augmentation_scope": "The 1,403 Train-only optical augmentations cover all Amazon-VisA and SolDef_AI defect classes (every class with < 160 real training images), rather than solely the 8 train-defined rare classes (< 40).",
+    "tier4_definition": "Tier 4 evaluates ontology-grounded class-and-impact recall using one fixed canonical explanation per defect class, rather than open-ended free-form electrical reasoning.",
+    "deeppcb_evaluation_rule": "DeepPCB _temp templates are excluded from all evaluation tiers via eval_exclude=True; remaining DeepPCB defective boards are evaluated strictly via multi-label Tiers 2-4 (no single-label Cls21 collapse).",
+    "filename_leakage_warning": "Raw filenames in PKU-Market-PCB, Amazon-VisA, and DeepPCB encode class or template indicators; data loaders must strip filenames before VLM inference."
+  },
+  "schema_definitions": {
+    "portable_path": "Relative dataset path only; all machine-specific /kaggle/ paths and usernames removed. Loaders must never pass raw filenames into model prompts as filenames contain class labels.",
+    "aug_transform": "Exact geometric + photometric augmentation string (e.g. 'rot90+b_up') for Train-only augmented copies, or 'none' for real images.",
+    "defect_boxes": "List of normalised [x1, y1, x2, y2] bounding boxes and 3x3 grid region tags (stale cx/cy removed).",
+    "eval_exclude": "True for DeepPCB binarised CAD reference templates (_temp), excluded from all VLM evaluation tiers (Tiers 1-4) due to 1.0000 capture-signature confound.",
+    "eval_tier1_scope": "Explicit Tier 1 eligibility flag: primary_confound_free (Amazon-VisA), caveat_capture_signature_auc_0.865 (SolDef_AI), excluded_no_clean_class (PKU-Market-PCB), excluded_temp_capture_confound / excluded_no_clean_after_temp_removal (DeepPCB).",
+    "is_pilot_test": "Boolean flag marking the 487-board pilot subset retained from early pipeline verification (not used to alter official train/val/test splits)."
+  }
+}

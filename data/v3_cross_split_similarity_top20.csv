@@ -1,0 +1,21 @@
+cosine_sim,test_source,test_group,test_class,test_path,train_source,train_group,train_class,train_path
+0.98568,Amazon-VisA,VisA_unit_0934,clean,Amazon-VisA/pcb4/Data/Images/Normal/0363.JPG,Amazon-VisA,VisA_unit_0614,clean,Amazon-VisA/pcb4/Data/Images/Normal/0799.JPG
+0.98436,Amazon-VisA,VisA_unit_1235,clean,Amazon-VisA/pcb4/Data/Images/Normal/0634.JPG,Amazon-VisA,VisA_unit_0312,clean,Amazon-VisA/pcb4/Data/Images/Normal/0883.JPG
+0.98313,Amazon-VisA,VisA_unit_0915,clean,Amazon-VisA/pcb4/Data/Images/Normal/0514.JPG,Amazon-VisA,VisA_unit_0688,clean,Amazon-VisA/pcb4/Data/Images/Normal/0253.JPG
+0.98178,Amazon-VisA,VisA_unit_1209,clean,Amazon-VisA/pcb4/Data/Images/Normal/0362.JPG,Amazon-VisA,VisA_unit_0868,clean,Amazon-VisA/pcb4/Data/Images/Normal/0897.JPG
+0.98155,Amazon-VisA,VisA_unit_0889,clean,Amazon-VisA/pcb4/Data/Images/Normal/0239.JPG,Amazon-VisA,VisA_unit_1107,clean,Amazon-VisA/pcb4/Data/Images/Normal/0312.JPG
+0.98152,Amazon-VisA,VisA_unit_0585,clean,Amazon-VisA/pcb4/Data/Images/Normal/0168.JPG,Amazon-VisA,VisA_unit_0320,clean,Amazon-VisA/pcb4/Data/Images/Normal/0600.JPG
+0.98077,Amazon-VisA,VisA_unit_0007,melted solder,Amazon-VisA/pcb2/Data/Images/Anomaly/084.JPG,Amazon-VisA,VisA_unit_0103,clean,Amazon-VisA/pcb2/Data/Images/Normal/0629.JPG
+0.98069,Amazon-VisA,VisA_unit_0740,clean,Amazon-VisA/pcb4/Data/Images/Normal/0582.JPG,Amazon-VisA,VisA_unit_0788,clean,Amazon-VisA/pcb4/Data/Images/Normal/0169.JPG
+0.98031,Amazon-VisA,VisA_unit_1112,clean,Amazon-VisA/pcb4/Data/Images/Normal/0643.JPG,Amazon-VisA,VisA_unit_0965,clean,Amazon-VisA/pcb4/Data/Images/Normal/0144.JPG
+0.98029,Amazon-VisA,VisA_unit_0940,clean,Amazon-VisA/pcb4/Data/Images/Normal/0659.JPG,Amazon-VisA,VisA_unit_0197,clean,Amazon-VisA/pcb4/Data/Images/Normal/0684.JPG
+0.9802,Amazon-VisA,VisA_unit_0726,clean,Amazon-VisA/pcb4/Data/Images/Normal/0291.JPG,Amazon-VisA,VisA_unit_0302,clean,Amazon-VisA/pcb4/Data/Images/Normal/0172.JPG
+0.98005,Amazon-VisA,VisA_unit_0724,clean,Amazon-VisA/pcb4/Data/Images/Normal/0420.JPG,Amazon-VisA,VisA_unit_0841,clean,Amazon-VisA/pcb4/Data/Images/Normal/0784.JPG
+0.98,Amazon-VisA,VisA_unit_0233,clean,Amazon-VisA/pcb4/Data/Images/Normal/0537.JPG,Amazon-VisA,VisA_unit_0038,clean,Amazon-VisA/pcb4/Data/Images/Normal/0564.JPG
+0.98,Amazon-VisA,VisA_unit_1238,clean,Amazon-VisA/pcb2/Data/Images/Normal/0862.JPG,Amazon-VisA,VisA_unit_0657,clean,Amazon-VisA/pcb2/Data/Images/Normal/0888.JPG
+0.97958,Amazon-VisA,VisA_unit_0977,clean,Amazon-VisA/pcb2/Data/Images/Normal/0933.JPG,Amazon-VisA,VisA_unit_0108,clean,Amazon-VisA/pcb2/Data/Images/Normal/0823.JPG
+0.97949,Amazon-VisA,VisA_unit_1215,clean,Amazon-VisA/pcb4/Data/Images/Normal/0905.JPG,Amazon-VisA,VisA_unit_0242,clean,Amazon-VisA/pcb4/Data/Images/Normal/0163.JPG
+0.97947,Amazon-VisA,VisA_unit_0971,clean,Amazon-VisA/pcb4/Data/Images/Normal/0054.JPG,Amazon-VisA,VisA_unit_0885,clean,Amazon-VisA/pcb4/Data/Images/Normal/0527.JPG
+0.97929,Amazon-VisA,VisA_unit_0583,clean,Amazon-VisA/pcb2/Data/Images/Normal/0550.JPG,Amazon-VisA,VisA_unit_0909,clean,Amazon-VisA/pcb2/Data/Images/Normal/0230.JPG
+0.97916,Amazon-VisA,VisA_unit_0597,clean,Amazon-VisA/pcb2/Data/Images/Normal/0506.JPG,Amazon-VisA,VisA_unit_0872,clean,Amazon-VisA/pcb2/Data/Images/Normal/0488.JPG
+0.97883,Amazon-VisA,VisA_unit_0354,clean,Amazon-VisA/pcb2/Data/Images/Normal/0117.JPG,Amazon-VisA,VisA_unit_0452,clean,Amazon-VisA/pcb2/Data/Images/Normal/0456.JPG
