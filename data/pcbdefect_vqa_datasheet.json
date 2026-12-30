@@ -1,6 +1,6 @@
 {
-  "dataset_name": "PCBDefect-VQA-v3.0",
-  "release_file": "pcbdefect_vqa_v3_release.json",
+  "dataset_name": "PCBDefect-VQA",
+  "release_file": "pcbdefect_vqa_release.json",
   "real_images": 3945,
   "real_qa_pairs": 15780,
   "train_augmentations": 1403,

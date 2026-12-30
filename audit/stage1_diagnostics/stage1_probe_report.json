@@ -1,5 +1,5 @@
 {
-  "adapter_dir": "/kaggle/input/notebooks/tahsinttalha/pcbdefect-vqa-v3-0-benchmarking-fine-tuning/lora_qwen35_2b_4ep_holdout_outputs/best_adapter",
+  "adapter_dir": "/kaggle/input/notebooks/tahsinttalha/pcbdefect-vqa-benchmarking-fine-tuning/lora_qwen35_2b_4ep_holdout_outputs/best_adapter",
   "elapsed_seconds": 497.1,
   "probe_a_deeppcb_t4_224tok": {
     "parsed": 42,

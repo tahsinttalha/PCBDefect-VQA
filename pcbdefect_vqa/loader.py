@@ -1,13 +1,14 @@
 import os
 import json
+import shutil
 import zipfile
 import subprocess
 from PIL import Image
 from huggingface_hub import hf_hub_download
 import kagglehub
 
-REPO_ID = "tahsinttalha/PCBDefect-VQA-v3.0"
-DEFAULT_REVISION = "d5f6a6e9613c1fa1a17a14825fb36c2fe593b6da"
+REPO_ID = "tahsinttalha/PCBDefect-VQA"
+DEFAULT_REVISION = "main"
 
 KAGGLE_SLUGS = {
     "Amazon-VisA": "tensura3607/amazon-visa-anomaly",
@@ -34,7 +35,7 @@ def _index_images(root):
 
 
 def load_benchmark(
-    work_dir="./pcbdefect_v3_cache",
+    work_dir="./pcbdefect_cache",
     revision=DEFAULT_REVISION,
     hf_token=None,
     verify=True,
@@ -44,7 +45,7 @@ def load_benchmark(
 
     release_fp = hf_hub_download(
         REPO_ID,
-        "pcbdefect_vqa_v3_release.json",
+        "pcbdefect_vqa_release.json",
         repo_type="dataset",
         revision=revision,
         token=token,
@@ -52,7 +53,7 @@ def load_benchmark(
     )
     datasheet_fp = hf_hub_download(
         REPO_ID,
-        "pcbdefect_vqa_v3_datasheet.json",
+        "pcbdefect_vqa_datasheet.json",
         repo_type="dataset",
         revision=revision,
         token=token,
@@ -60,17 +61,24 @@ def load_benchmark(
     )
     aug_zip_fp = hf_hub_download(
         REPO_ID,
-        "augmented_train_v3.zip",
+        "augmented_train.zip",
         repo_type="dataset",
         revision=revision,
         token=token,
         local_dir=work_dir,
     )
 
-    aug_root = os.path.join(work_dir, "augmented_train_v3")
-    if not os.path.exists(aug_root):
+    aug_root = os.path.join(work_dir, "augmented_train")
+    if not os.path.isdir(aug_root) or not os.listdir(aug_root):
+        os.makedirs(aug_root, exist_ok=True)
         with zipfile.ZipFile(aug_zip_fp, "r") as zf:
-            zf.extractall(work_dir)
+            for member in zf.infolist():
+                if member.is_dir():
+                    continue
+                fn = os.path.basename(member.filename)
+                if fn:
+                    with zf.open(member) as src, open(os.path.join(aug_root, fn), "wb") as dst:
+                        shutil.copyfileobj(src, dst)
 
     deeppcb_dir = os.path.join(work_dir, "DeepPCB")
     if not os.path.exists(os.path.join(deeppcb_dir, "PCBData")):
@@ -99,7 +107,7 @@ def load_benchmark(
 
     def resolve_image_path(rec):
         p = rec["portable_path"]
-        if p.startswith("augmented_train_v3/"):
+        if p.startswith("augmented_train/"):
             return os.path.join(aug_root, os.path.basename(p))
         if p.startswith("DeepPCB/"):
             return os.path.join(work_dir, p)
@@ -153,7 +161,7 @@ def load_benchmark(
     }
 
     print(
-        f"PCBDefect-VQA-v3.0 ready | Commit: {revision} | "
+        f"PCBDefect-VQA ready | Commit: {revision} | "
         f"Records: {len(records):,} | Eval Test: {len(splits['test'])}"
     )
     return {

@@ -1,4 +1,4 @@
-# Experiment Log & Methodological Decisions (PCBDefect-VQA-v3.0)
+# Experiment Log & Methodological Decisions (PCBDefect-VQA)
 
 This log summarises the key engineering fixes, protocol parity audits, and honest claim boundaries behind the locked Paper 1 benchmark results.
 
@@ -29,7 +29,7 @@ This log summarises the key engineering fixes, protocol parity audits, and hones
 
 ## 5. Missing Notebooks (Not Yet in Repo)
 If you wish to archive the following legacy/external Kaggle notebooks later, add them to `notebooks/`:
-- `pcbdefect-vqa-v3-0-benchmarking-zero-shot-v2.ipynb` (`notebooks/02_zero_shot/`)
-- `pcbdefect-vqa-v3-0-benchmarking-fine-tuning.ipynb` (`notebooks/03_lora_finetuning/`)
+- `pcbdefect-vqa-benchmarking-zero-shot-v2.ipynb` (`notebooks/02_zero_shot/`)
+- `pcbdefect-vqa-benchmarking-fine-tuning.ipynb` (`notebooks/03_lora_finetuning/`)
 - `nb5_lora_qwen3_5_2b_seed123_parity.ipynb` (`notebooks/03_lora_finetuning/`)
 - PKU Option 1 Vision-LoRA proof notebook (`notebooks/04_audit_and_figures/`)

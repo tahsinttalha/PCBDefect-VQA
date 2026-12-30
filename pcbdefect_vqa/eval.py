@@ -1,5 +1,5 @@
 """
-eval_locked.py — Canonical Evaluation Module for PCBDefect-VQA-v3.0
+eval_locked.py — Canonical Evaluation Module for PCBDefect-VQA
 Drop-in upgrade for `pcbdefect_vqa/eval.py` implementing:
   1. Frozen canonical 4-tier parser (strict format checks + clean-phrase handling).
   2. Per-source 90% format-compliance gating (n/a* (<raw>) applied per subset).

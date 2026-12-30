@@ -2,15 +2,15 @@
 
 **Auditing and Benchmarking Lightweight Vision-Language Models (< 2.5B) for Multi-Tier Industrial PCB Defect Inspection**
 
-`PCBDefect-VQA-v3.0` harmonises four complementary optical inspection datasets across three PCB manufacturing stages into a single, leakage-audited, four-tier Visual Question Answering benchmark targeting edge-deployable VLMs (`< 2.5B` parameters):
+`PCBDefect-VQA` harmonises four complementary optical inspection datasets across three PCB manufacturing stages into a single, leakage-audited, four-tier Visual Question Answering benchmark targeting edge-deployable VLMs (`< 2.5B` parameters):
 
 1. **Bare PCB (Monochrome Optical Scan):** `DeepPCB` (non-template active boards; `482` binarised CAD `_temp` templates excluded via `eval_exclude=True`)
 2. **Bare PCB (RGB Photo):** `PKU-Market-PCB` (template-disjoint `6 train / 2 val / 2 test`; `0` pHash ≤ 6 leaks)
 3. **Assembled PCBA (RGB Fixed Camera):** `Amazon-VisA` (`pcb1`–`pcb4`; primary Tier 1 screening subset, unit-level split — results always reported *With* and *Without* VisA)
 4. **Macro Solder Joints (RGB Close-Up):** `SolDef_AI` (session-disjoint; `33` clusters)
 
-- **Dataset (Hugging Face):** `tahsinttalha/PCBDefect-VQA-v3.0` (pinned SHA `d5f6a6e9613c1fa1a17a14825fb36c2fe593b6da`)
-- **Package:** `pcbdefect-vqa` v3.0.0
+- **Dataset (Hugging Face):** `tahsinttalha/PCBDefect-VQA`
+- **Package:** `pcbdefect-vqa`
 
 ---
 
@@ -55,7 +55,7 @@ Full locked tables — including per-source breakdowns, 224-token Tier 4 truncat
 ```text
 PCBDefect-VQA/
 ├── pcbdefect_vqa/          # Installable Python package (loader + canonical locked eval.py)
-├── data/                   # Frozen v3.0.2 release JSONs, datasheet, leakage audits & figure_data CSVs
+├── data/                   # Frozen release JSONs, datasheet, leakage audits & figure_data CSVs
 ├── audit/
 │   ├── human_audit_160/    # Anonymised 160-board human audit CSVs, template & HTML tool
 │   └── stage1_diagnostics/ # Stage 1 probe report & SolDef_c02 visual flip audit

@@ -3,7 +3,7 @@ import json
 from collections import Counter
 
 DATASET_ROOT = "."
-JSON_FILE = os.path.join(DATASET_ROOT, "data", "muqa_vqa_release.json")
+JSON_FILE = os.path.join(DATASET_ROOT, "data", "pcbdefect_vqa_release.json")
 
 with open(JSON_FILE, "r", encoding="utf-8") as f:
     records = json.load(f)
