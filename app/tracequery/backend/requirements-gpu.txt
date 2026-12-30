@@ -1,0 +1,12 @@
+# Install PyTorch CUDA first (for RTX 3050 6GB Laptop GPU):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# Then install the VLM inference stack:
+transformers>=5.21.0,<6.0.0
+peft>=0.14.0
+accelerate>=1.2.0
+safetensors>=0.4.5
+pillow>=10.0.0
+num2words>=0.5.13
+qwen-vl-utils
+# Optional (only needed if you want 4-bit fallback instead of FP16):
+# bitsandbytes>=0.45.0
