@@ -40,13 +40,13 @@
     },
     "lora_qwen35_2b__near_le_6": {
       "n": 181,
-      "t1_bal_acc": 0.8325,
-      "t2_active_macro21": 0.4787
+      "t1_bal_acc": 0.8211,
+      "t2_active_macro21": 0.5059
     },
     "lora_qwen35_2b__near_le_10": {
       "n": 187,
-      "t1_bal_acc": 0.8404,
-      "t2_active_macro21": 0.4693
+      "t1_bal_acc": 0.8221,
+      "t2_active_macro21": 0.4879
     },
     "lora_qwen35_2b_seed123__near_le_6": {
       "n": 181,

@@ -1,0 +1,5 @@
+tier,n_raters,raters,pass_rule,pass_k,n,pass_rate,pass_lo,pass_hi,per_rater_mean_pass_rate,ac1,se,ci_lo,ci_hi,boot_ci_lo,boot_ci_hi,ac1_ci_method
+T1,4,"mamun,meshkat,rhythm,zim",strict_majority (>50%; ties fail),159,160,0.9938,0.9655,0.9989,0.9906,0.983,0.0077,0.9679,0.9981,0.9654,0.9969,Gwet (2014) multi-rater analytic subject-level linearised variance
+T2,4,"mamun,meshkat,rhythm,zim",strict_majority (>50%; ties fail),158,160,0.9875,0.9556,0.9966,0.9812,0.9654,0.0111,0.9436,0.9872,0.9423,0.9842,Gwet (2014) multi-rater analytic subject-level linearised variance
+T3,4,"mamun,meshkat,rhythm,zim",strict_majority (>50%; ties fail),153,160,0.9563,0.9125,0.9786,0.9453,0.8943,0.0205,0.8542,0.9344,0.853,0.9317,Gwet (2014) multi-rater analytic subject-level linearised variance
+T4,4,"mamun,meshkat,rhythm,zim",strict_majority (>50%; ties fail),158,160,0.9875,0.9556,0.9966,0.9828,0.9687,0.0106,0.9479,0.9895,0.9458,0.9873,Gwet (2014) multi-rater analytic subject-level linearised variance

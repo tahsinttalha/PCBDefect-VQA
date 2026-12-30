@@ -1,0 +1,5 @@
+source,n_boards,n_groups,real_active_macro,hyb_active_macro,real_micro,hyb_micro
+Amazon-VisA,188,188,0.4735,0.5358,0.7431,0.7553
+SolDef_AI,80,6,0.5466,0.6235,0.6114,0.6368
+PKU-Market-PCB,233,2,0.1807,0.246,0.2055,0.2692
+DeepPCB,42,3,0.8579,0.8579,0.8591,0.863

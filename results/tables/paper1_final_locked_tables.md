@@ -16,27 +16,27 @@
 | zeroshot_smolvlm2_2_2b | 0.7074 | 0.5417 | 0.1052 | [0.0839, 0.1741] | 0.0754 | 0.0 | 0.1579 | n/a* (0.0929) | -0.1964 [-0.3459, -0.1373] | -0.2550 [-0.4230, -0.1989] | 1.0 | 0.0210 | 318 |
 | zeroshot_smolvlm2_500m | 0.6915 | 0.5167 | 0.1135 | [0.0666, 0.1579] | 0.1064 | 0.0308 | 0.1549 | 0.1921 | -0.0972 [-0.4005, +0.0036] | -0.1558 [-0.4419, -0.0656] | 0.0037 | n/a* (0.0000) | 122 |
 | lora_internvl3_5_2b | 0.8404 | 0.8031 | 0.3847 | [0.2103, 0.4755] | 0.3615 | 0.3279 | 0.4131 | 0.2954 | +0.0061 [-0.1684, +0.1118] | -0.0525 [-0.2112, +0.0273] | 1.0 | 0.3202 | 24 |
-| lora_qwen35_2b | 0.8511 | 0.8419 | 0.5034 | [0.3559, 0.5572] | 0.4845 | 0.3905 | 0.5598 | 0.3518 | +0.0625 [+0.0142, +0.1100] | +0.0039 [-0.0623, +0.0453] | 1.0 | 0.4594 | 28 |
+| lora_qwen35_2b | 0.8511 | 0.8242 | 0.4947 | [0.3457, 0.5432] | 0.477 | 0.3827 | 0.5507 | 0.3464 | +0.0572 [-0.0100, +0.1090] | -0.0014 [-0.0699, +0.0370] | 0.9227 | 0.3695 | 18 |
 | lora_qwen35_2b_seed123 | 0.9043 | 0.8721 | 0.5719 | [0.3962, 0.6292] | 0.558 | 0.4262 | 0.6447 | 0.4838 | +0.1945 [+0.0379, +0.3502] | +0.1359 [+0.0114, +0.2644] | 0.9871 | 0.5451 | 2 |
 | lora_qwen3_vl_2b | 0.8989 | 0.8771 | 0.5675 | [0.4015, 0.6263] | 0.5517 | 0.5034 | 0.5995 | 0.3795 | +0.0902 [+0.0285, +0.1741] | +0.0316 [-0.0130, +0.1001] | 1.0 | 0.5463 | 12 |
 | lora_smolvlm2_2_2b | 0.6862 | 0.7430 | 0.3285 | [0.1703, 0.4189] | 0.3117 | 0.2448 | 0.3703 | 0.2836 | -0.0057 [-0.1190, +0.0698] | -0.0643 [-0.1611, -0.0184] | 0.954 | 0.1837 | 22 |
 
-## Table 1b: Qwen3.5-2B Two-Seed Summary (Seeds 42 & 123: Mean ± SD, Min–Max)
+## Table 1b: Qwen3.5-2B Two-Seed Summary (Seeds 42 & 123: Mean & [Min, Max]; SD Omitted for n < 3)
 
-| metric | n_seeds | mean | sd | min | max |
-| --- | --- | --- | --- | --- | --- |
-| visa_t1_acc | 2 | 0.8777 | 0.0376 | 0.8511 | 0.9043 |
-| visa_t1_bal_acc | 2 | 0.857 | 0.0214 | 0.8419 | 0.8721 |
-| t2_macro21 | 2 | 0.5376 | 0.0484 | 0.5034 | 0.5719 |
-| t2_macro20_def | 2 | 0.5212 | 0.052 | 0.4845 | 0.558 |
-| t2_micro21 | 2 | 0.6303 | 0.0168 | 0.6184 | 0.6422 |
-| t2_rare7_macro | 2 | 0.4083 | 0.0252 | 0.3905 | 0.4262 |
-| t2_comm14_macro | 2 | 0.6022 | 0.06 | 0.5598 | 0.6447 |
-| t3_def_jaccard | 2 | 0.4178 | 0.0933 | 0.3518 | 0.4838 |
-| t3_def_micro | 2 | 0.4955 | 0.1231 | 0.4085 | 0.5826 |
-| t4_macro21 | 2 | 0.5022 | 0.0606 | 0.4594 | 0.5451 |
-| contra_t1_t2 | 2 | 15.0 | 18.3848 | 2.0 | 28.0 |
-| t4_macro21_224 | 2 | 0.5203 | 0.0862 | 0.4594 | 0.5813 |
+| metric | n_seeds | mean | sd | min | max | range_str | mean_with_spread |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| visa_t1_acc | 2 | 0.8777 | — | 0.8511 | 0.9043 | [0.8511, 0.9043] | 0.8777 [0.8511, 0.9043] |
+| visa_t1_bal_acc | 2 | 0.8481 | — | 0.8242 | 0.8721 | [0.8242, 0.8721] | 0.8481 [0.8242, 0.8721] |
+| t2_macro21 | 2 | 0.5333 | — | 0.4947 | 0.5719 | [0.4947, 0.5719] | 0.5333 [0.4947, 0.5719] |
+| t2_macro20_def | 2 | 0.5175 | — | 0.477 | 0.558 | [0.4770, 0.5580] | 0.5175 [0.4770, 0.5580] |
+| t2_micro21 | 2 | 0.6265 | — | 0.6108 | 0.6422 | [0.6108, 0.6422] | 0.6265 [0.6108, 0.6422] |
+| t2_rare7_macro | 2 | 0.4044 | — | 0.3827 | 0.4262 | [0.3827, 0.4262] | 0.4044 [0.3827, 0.4262] |
+| t2_comm14_macro | 2 | 0.5977 | — | 0.5507 | 0.6447 | [0.5507, 0.6447] | 0.5977 [0.5507, 0.6447] |
+| t3_def_jaccard | 2 | 0.4151 | — | 0.3464 | 0.4838 | [0.3464, 0.4838] | 0.4151 [0.3464, 0.4838] |
+| t3_def_micro | 2 | 0.5054 | — | 0.4283 | 0.5826 | [0.4283, 0.5826] | 0.5054 [0.4283, 0.5826] |
+| t4_macro21 | 2 | 0.4573 | — | 0.3695 | 0.5451 | [0.3695, 0.5451] | 0.4573 [0.3695, 0.5451] |
+| contra_t1_t2 | 2 | 10.0 | — | 2.0 | 18.0 | [2.0000, 18.0000] | 10.0000 [2.0000, 18.0000] |
+| t4_macro21_224 | 2 | 0.5352 | — | 0.489 | 0.5813 | [0.4890, 0.5813] | 0.5352 [0.4890, 0.5813] |
 
 ## Table 2: Per-Source Breakdown (LoRA + Train-Only Constants; Per-Source 90% Gate; No CIs < 10 Groups)
 
@@ -57,11 +57,11 @@
 | SolDef_AI_80 | 80 | 6 | lora_internvl3_5_2b | 0.2492 | n/a (6 groups) | 0.3315 | 0.3673 | 1.0 | 0.1841 | 24 |
 | PKU-Market-PCB_233 | 233 | 2 | lora_internvl3_5_2b | 0.0529 | n/a (2 groups) | 0.1888 | 0.2083 | 1.0 | 0.0529 | 0 |
 | DeepPCB_42 | 42 | 3 | lora_internvl3_5_2b | 0.8577 | n/a (3 groups) | 0.8623 | 0.5131 | 1.0 | 0.7215 | 0 |
-| Without_VisA_355 | 355 | 11 | lora_qwen35_2b | 0.5471 | [0.3303, 0.6111] | 0.5568 | 0.3127 | 1.0 | 0.4872 | 18 |
-| Amazon-VisA_188 | 188 | 188 | lora_qwen35_2b | 0.4746 | [0.3954, 0.5364] | 0.7822 | 0.5667 | 1.0 | 0.4541 | 10 |
-| SolDef_AI_80 | 80 | 6 | lora_qwen35_2b | 0.5731 | n/a (6 groups) | 0.6154 | 0.7191 | 1.0 | 0.5649 | 18 |
-| PKU-Market-PCB_233 | 233 | 2 | lora_qwen35_2b | 0.2044 | n/a (2 groups) | 0.3047 | 0.2071 | 1.0 | 0.2044 | 0 |
-| DeepPCB_42 | 42 | 3 | lora_qwen35_2b | 0.7292 | n/a (3 groups) | 0.82 | 0.3757 | 1.0 | 0.5822 | 0 |
+| Without_VisA_355 | 355 | 11 | lora_qwen35_2b | 0.5182 | [0.2958, 0.5920] | 0.5451 | 0.3124 | 0.8817 | n/a* (0.3113) | 7 |
+| Amazon-VisA_188 | 188 | 188 | lora_qwen35_2b | 0.4841 | [0.3887, 0.5552] | 0.7822 | 0.5333 | 1.0 | 0.4743 | 11 |
+| SolDef_AI_80 | 80 | 6 | lora_qwen35_2b | 0.5194 | n/a (6 groups) | 0.5654 | 0.6852 | 1.0 | 0.5289 | 7 |
+| PKU-Market-PCB_233 | 233 | 2 | lora_qwen35_2b | 0.1894 | n/a (2 groups) | 0.3004 | 0.2074 | 1.0 | 0.1880 | 0 |
+| DeepPCB_42 | 42 | 3 | lora_qwen35_2b | 0.7327 | n/a (3 groups) | 0.8232 | 0.4151 | 0.0 | n/a* (0.0000) | 0 |
 | Without_VisA_355 | 355 | 11 | lora_qwen35_2b_seed123 | 0.5679 | [0.3196, 0.6468] | 0.5717 | 0.4626 | 0.9803 | 0.5234 | 0 |
 | Amazon-VisA_188 | 188 | 188 | lora_qwen35_2b_seed123 | 0.5406 | [0.4178, 0.6153] | 0.8371 | 0.6000 | 1.0 | 0.5473 | 2 |
 | SolDef_AI_80 | 80 | 6 | lora_qwen35_2b_seed123 | 0.5031 | n/a (6 groups) | 0.5473 | 0.7500 | 1.0 | 0.5302 | 0 |
@@ -83,17 +83,19 @@
 | model | has_prompt_matched_224 | parse_t4_96 | t4_macro21_96_gated | deeppcb_parse_96 | deeppcb_t4_act21_96_gated | deeppcb_contra_t2_t4_96 | all_contra_t2_t4_96 | all_contra_t2_t4_incl_unparsed_96 | parse_t4_224 | t4_macro21_224_gated | deeppcb_parse_224 | deeppcb_t4_act21_224_gated | deeppcb_contra_t2_t4_224 | all_contra_t2_t4_224 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | lora_internvl3_5_2b | True | 1.0 | 0.3202 | 1.0 | 0.7215 | 42 | 93 | 93 | 1.0 | 0.3440 | 1.0 | 0.8577 | 0 | 51 |
-| lora_qwen35_2b | True | 1.0 | 0.4594 | 1.0 | 0.5822 | 41 | 73 | 73 | 1.0 | 0.4594 | 1.0 | 0.5822 | 41 | 73 |
+| lora_qwen35_2b | True | 0.9227 | 0.3695 | 0.0 | n/a* (0.0000) | 0 | 22 | 64 | 1.0 | 0.4890 | 1.0 | 0.7273 | 5 | 27 |
 | lora_qwen35_2b_seed123 | True | 0.9871 | 0.5451 | 0.8333 | n/a* (0.6644) | 35 | 49 | 56 | 1.0 | 0.5813 | 1.0 | 0.8617 | 5 | 19 |
 | lora_qwen3_vl_2b | True | 1.0 | 0.5463 | 1.0 | 0.7776 | 33 | 65 | 65 | 1.0 | 0.5624 | 1.0 | 0.8582 | 9 | 41 |
 | lora_smolvlm2_2_2b | True | 0.954 | 0.1837 | 0.4048 | n/a* (0.3215) | 17 | 135 | 160 | 1.0 | 0.2675 | 1.0 | 0.7651 | 19 | 137 |
 
 ### Methodological Disclosures & Claim Calibration
-- **Zero-shot T4 token cap:** Locked at `T4` (96 tokens by default because NB3's earlier zero-shot 224-token rerun mixed prompts; update `ZS_T4_FIELD` only after a clean prompt-matched re-run).
+- **Zero-shot T4 token cap:** Locked at `T4` (96 tokens by default for Table 1 parity; when exact-parity zero-shot runs include `T4_224`, Table 3b reports 96- vs. 224-token comparisons separately).
 - **Excluded records:** 4,866 active split records out of 5,348 total (`482` DeepPCB CAD reference templates excluded via `eval_exclude=True`).
-- **Amazon-VisA split granularity:** Unit-level (188 test boards across 188 groups), not template-disjoint; Table 2 reports results both *With* and *Without* VisA.
+- **Amazon-VisA split granularity & pHash scope:** Unit-level (188 test boards across 188 groups), not template-disjoint; Table 2 reports results both *With* and *Without* VisA. Zero `pHash <= 6` cross-split collision holds **strictly** for `{PKU-Market-PCB, SolDef_AI, DeepPCB}` — **not** Amazon-VisA (where 181/188 test boards lie within ≤ 6 Hamming bits of a train/val board).
 - **InternVL3.5-2B-HF tiling:** Evaluated and fine-tuned in single-tile `448×448` mode (`256` visual tokens = `16×16` grid; ~`37.5×37.5 px` = `1,406 px²`/token on a 600 px PKU board).
 - **SmolVLM2-2.2B-Instruct tiling & resolution:** Evaluated and fine-tuned in single-tile mode (`do_image_splitting=False`, `max_image_size.longest_edge=384 px`, `81` visual tokens = `9×9` grid; ~`66.7×66.7 px` = `4,444 px²`/token on a 600 px PKU board) to fit within the 12 h Kaggle batch cap.
 - **DeepPCB output diversity ('near-constant'):** On DeepPCB (`N = 42`, 16 unique GT label sets), only `InternVL3.5-2B` emits a strictly constant prediction (`1` unique T2/T4 string, `42/42`); the other four LoRA runs emit `2–3` unique T2 strings with `64.3%–97.6%` collapsing onto the top combination ('near-constant', not strictly constant).
-- **PKU perception bottleneck ('not area alone'):** Median defect area drops below the `32×32 px` visual-token area (`1,024 px²`) for trace defects, but box area alone does not explain the collapse—e.g. `missing hole` overlaps trace classes in visual scale while achieving markedly higher recall on dynamic-resolution Qwen runs.
-- **Audit reporting:** Human audit pass rates and Gwet's AC1 agreement coefficients (with 95% CIs) are reported **per tier** (T1–T4) rather than as a single pooled pass rate.
+- **PKU perception bottleneck ('consistent with, not proof of'):** Median defect area drops below the `32×32 px` visual-token area (`1,024 px²`) for trace defects (audit covers all active splits, 2,823 boxes), which is **consistent with, not proof of**, a token-resolution bottleneck—`missing hole` overlaps trace classes in visual scale while achieving markedly higher recall on dynamic-resolution Qwen runs.
+- **Two-seed reporting (`n = 2`):** Standard deviation (`sd`) is intentionally omitted when `n_seeds < 3`; Table 1b reports mean and `[min, max]` range for Qwen3.5-2B (seeds 42 & 123).
+- **Human audit reporting:** Reported **per tier** (T1–T4) using strict majority (`> 50%` of independent raters pass, `≥3/4`; `2–2` ties fail), alongside the per-rater mean pass rate. Inter-rater agreement uses Gwet's AC1 (2014) exact multi-rater (`r = 4`) linearised subject-level variance estimator 95% CIs (conservative analytic CI) plus 2,000-resample subject-level bootstrap 95% CIs in the exported CSV. **T3 is the weakest tier.**
+- **ResNet-50 augmentation control (543 active boards):** Discovered (`resnet50_aug_control_543_summary.json`).

@@ -3,10 +3,10 @@ lora_internvl3_5_2b,42,1,0.4016,0.3304,True,97.37
 lora_internvl3_5_2b,42,2,0.2262,0.3729,False,95.49
 lora_internvl3_5_2b,42,3,0.1495,0.4891,False,96.48
 lora_internvl3_5_2b,42,4,0.0979,0.6335,False,95.04
-lora_qwen35_2b,42,1,0.4173,0.3306,True,116.18
-lora_qwen35_2b,42,2,0.2426,0.313,True,114.43
-lora_qwen35_2b,42,3,0.145,0.3524,False,113.92
-lora_qwen35_2b,42,4,0.0853,0.4223,False,117.84
+lora_qwen35_2b,42,1,0.4121,0.328,True,113.85
+lora_qwen35_2b,42,2,0.2417,0.3199,True,112.51
+lora_qwen35_2b,42,3,0.1423,0.3597,False,112.29
+lora_qwen35_2b,42,4,0.0846,0.4116,False,111.62
 lora_qwen35_2b_seed123,123,1,0.4144,0.4703,True,112.23
 lora_qwen35_2b_seed123,123,2,0.2423,0.3716,True,109.33
 lora_qwen35_2b_seed123,123,3,0.1454,0.3223,True,109.51

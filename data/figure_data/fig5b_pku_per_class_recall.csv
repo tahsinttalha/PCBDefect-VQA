@@ -5,11 +5,11 @@ lora_internvl3_5_2b,open,44,233,44,189,0,0.1888,1.0,0.3177
 lora_internvl3_5_2b,short,22,0,0,0,22,0.0,0.0,0.0
 lora_internvl3_5_2b,spur,39,0,0,0,39,0.0,0.0,0.0
 lora_internvl3_5_2b,spurious copper,45,0,0,0,45,0.0,0.0,0.0
-lora_qwen35_2b,missing hole,39,32,32,0,7,1.0,0.8205,0.9014
+lora_qwen35_2b,missing hole,39,42,33,9,6,0.7857,0.8462,0.8148
 lora_qwen35_2b,mousebite,44,0,0,0,44,0.0,0.0,0.0
 lora_qwen35_2b,open,44,0,0,0,44,0.0,0.0,0.0
 lora_qwen35_2b,short,22,0,0,0,22,0.0,0.0,0.0
-lora_qwen35_2b,spur,39,201,39,162,0,0.194,1.0,0.325
+lora_qwen35_2b,spur,39,191,37,154,2,0.1937,0.9487,0.3217
 lora_qwen35_2b,spurious copper,45,0,0,0,45,0.0,0.0,0.0
 lora_qwen35_2b_seed123,missing hole,39,38,32,6,7,0.8421,0.8205,0.8312
 lora_qwen35_2b_seed123,mousebite,44,0,0,0,44,0.0,0.0,0.0

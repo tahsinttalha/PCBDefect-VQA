@@ -1,0 +1,70 @@
+{
+  "pcbdefect_vqa_commit": "8f2594e7f7789337c59013940ce6355242c7b112",
+  "split_counts": {
+    "train_real": 2410,
+    "train_aug": 1403,
+    "train_full": 3813,
+    "val": 510,
+    "test": 543
+  },
+  "rare_7": [
+    "bent pin",
+    "burnt component",
+    "damaged component",
+    "extra component",
+    "insufficient solder",
+    "misaligned component",
+    "surface contamination"
+  ],
+  "common_14": [
+    "clean",
+    "defective solder joint",
+    "excessive solder",
+    "melted solder",
+    "missing component",
+    "missing hole",
+    "mousebite",
+    "open",
+    "pin-hole",
+    "short",
+    "solder spike",
+    "spur",
+    "spurious copper",
+    "surface scratch"
+  ],
+  "n_bootstrap": 2000,
+  "lbfgs_val_tuned": {
+    "t1_l2_reg": 0.1,
+    "t1_val_auc": 0.977,
+    "cls_l2_reg": 0.05,
+    "cls_val_macro_f1": 0.3201
+  },
+  "visa_t1_protocol_b": {
+    "real_acc": 0.883,
+    "hyb_acc": 0.8564,
+    "real_bal_acc": 0.8521,
+    "hyb_bal_acc": 0.8458,
+    "real_auc": 0.9346,
+    "hyb_auc": 0.928
+  },
+  "verdict": {
+    "A_MultiLabel_OvR__All_Test_543__Macro-21": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__All_Test_543__Def-20 Macro": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__All_Test_543__Rare-7 Macro": "SIGNIFICANT (95% CI excludes 0)",
+    "A_MultiLabel_OvR__All_Test_543__Common-14 Macro": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__All_Test_543__Micro-21": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__Without_VisA_355__Macro-21": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__Without_VisA_355__Def-20 Macro": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__Without_VisA_355__Rare-7 Macro": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__Without_VisA_355__Common-14 Macro": "NULL (95% CI includes 0)",
+    "A_MultiLabel_OvR__Without_VisA_355__Micro-21": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__All_Test_543__Macro-21": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__All_Test_543__Rare-7 Macro": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__All_Test_543__Common-14 Macro": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__All_Test_543__Micro-21": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__Without_VisA_355__Macro-21": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__Without_VisA_355__Rare-7 Macro": "NULL (95% CI includes 0)",
+    "B_SingleLabel_LBFGS_Replica__Without_VisA_355__Common-14 Macro": "SIGNIFICANT (95% CI excludes 0)",
+    "B_SingleLabel_LBFGS_Replica__Without_VisA_355__Micro-21": "SIGNIFICANT (95% CI excludes 0)"
+  }
+}

@@ -8,7 +8,7 @@ This log summarises the key engineering fixes, protocol parity audits, and hones
 - **Filename Leakage Guard:** Raw filenames encode class/template hints; the loader strips filenames and uses `portable_path` only.
 - **SolDef\_AI Session Audit:** Session-disjoint (`<= 60s` + cosine `>= 0.95`, 33 clusters). All 26 clean test frames share `SolDef_c02`; visual inspection (`audit/stage1_diagnostics/soldef_c02_flip_audit.png`) confirmed timestamp label flips are distinct physical capacitors (C2–C13), though subtle solder-wetting ambiguity remains disclosed.
 - **Amazon-VisA Granularity:** 188 test boards across 188 single-board units (not template-disjoint; `pcb4` exclusively holds 5 rare classes). Headline metrics are always reported both *With* and *Without* VisA, accompanied by a 64-bit DCT pHash audit (`results/diagnostics/loto_and_phash/visa_phash_audit.json`).
-- **Augmentation Control:** Frozen ResNet-50 linear probes with 2,000-resample group-clustered CIs showed a statistically null effect from adding the 1,403 train-only optical augmentations (disclosed transparently).
+- **Augmentation Control:** Frozen ResNet-50 linear probes on the `543` active test boards with 2,000-resample group-clustered CIs (`results/diagnostics/resnet50_aug_control/`) showed a statistically null effect on overall Macro-21 (`+0.0526 [-0.0245, +0.0908]`) and Common-14 (`-0.0085`), while improving Rare-7 Macro-F1 (`+0.1746 [+0.0150, +0.2639]`) under Multi-Label OvR.
 
 ## 2. Protocol Parity Catches & Discarded Runs
 - **Legacy Rare-8 / Common-13 Zero-Shot Table:** Replaced with aligned Rare-7 / Common-14 (`train_real < 40`) in `results/tables/table1_main_96tok.csv`.
@@ -27,9 +27,9 @@ This log summarises the key engineering fixes, protocol parity audits, and hones
 - Visual stride audit (`32×32 px` = `1,024 px²/token` on Qwen3.5-2B) showed `missing hole` (`0.71` median tokens) is smaller than `short` (`1.20`), `spur` (`0.96`), and `spurious copper` (`0.95`), proving **box area alone** does not explain the collapse.
 - Oracle-box cropped ResNet-18 (128×128 + 20% pad) separates all 5 trace classes cleanly on unseen templates (see `results/diagnostics/pku_bottleneck/` and `results/diagnostics/loto_and_phash/pku_loto_8fold_results.json`), while explicitly disclosing ground-truth box conditioning and potential synthetic PKU edit artefacts.
 
-## 5. Missing Notebooks (Not Yet in Repo)
-If you wish to archive the following legacy/external Kaggle notebooks later, add them to `notebooks/`:
-- `pcbdefect-vqa-benchmarking-zero-shot-v2.ipynb` (`notebooks/02_zero_shot/`)
-- `pcbdefect-vqa-benchmarking-fine-tuning.ipynb` (`notebooks/03_lora_finetuning/`)
-- `nb5_lora_qwen3_5_2b_seed123_parity.ipynb` (`notebooks/03_lora_finetuning/`)
-- PKU Option 1 Vision-LoRA proof notebook (`notebooks/04_audit_and_figures/`)
+## 5. Reproducibility Notebooks
+All dataset construction, zero-shot benchmarking, exact-parity LoRA fine-tuning, and Paper 1 audit/figure notebooks are archived under `notebooks/`:
+- `notebooks/01_dataset_construction/`: `pcbdefect-vqa.ipynb`
+- `notebooks/02_zero_shot/`: `8-model-zero-shot-benchmarking.ipynb`
+- `notebooks/03_lora_finetuning/`: `lora_internvl3-5-2b-hf.ipynb`, `lora_qwen3-5-2b-seed123-parity.ipynb`, `lora_qwen3-5-vl-2b-instruct.ipynb`, `lora_qwen3-vl-2b-instruct.ipynb`, `lora_smolvlm2-2-2b-parity.ipynb`
+- `notebooks/04_audit_and_figures/`: `final-audit-loto-and-figures.ipynb`, `fine-tuning-unfrozen-test.ipynb`, `resnet50-aug-control-543.ipynb`, `pcbdefect_vqa_paper1_audit_and_diagnostics.ipynb`

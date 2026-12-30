@@ -1,1 +1,6 @@
-
+model,source,portable_path,tier,invented_token,invented_count,status
+lora_internvl3_5_2b,ALL,,T2/T4,,0,0 invented classes
+lora_qwen35_2b,ALL,,T2/T4,,0,0 invented classes
+lora_qwen35_2b_seed123,ALL,,T2/T4,,0,0 invented classes
+lora_qwen3_vl_2b,ALL,,T2/T4,,0,0 invented classes
+lora_smolvlm2_2_2b,ALL,,T2/T4,,0,0 invented classes

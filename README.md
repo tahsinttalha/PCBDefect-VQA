@@ -25,7 +25,7 @@
   - **Tier 2:** Multi-label classification across 21 canonical classes (Macro-F1, Def-20, Rare-7 / Common-14)
   - **Tier 3:** `3×3` spatial grid localisation in row-major order (Defective-Only Micro-F1 & Jaccard)
   - **Tier 4:** Ontology-grounded, class-conditioned functional circuit impact reporting (locked at 96 tokens, with 224-token truncation audit for fine-tuned models)
-- **Human Quality Audit:** `160` real boards audited across independent annotators (per-tier pass rates and Gwet's AC1 reported in `audit/human_audit_160/` and `figures/fig7_human_audit_ac1.png`).
+- **Human Quality Audit:** `160` real boards audited across independent annotators (per-tier pass rates and Gwet's AC1 reported in `audit/human_audit_160/`, `results/audits/human_audit_per_tier_ac1.csv`, and `figures/fig7b_human_audit_ac1.png`).
 
 ---
 
@@ -42,7 +42,7 @@ Full locked tables — including per-source breakdowns, 224-token Tier 4 truncat
 | `zeroshot_qwen3_5_2b` (best ZS T2/T3) | 0.5250 (0.6968) | 0.1297 `[0.0899, 0.1761]` | 0.0414 / 0.1738 | 0.2248 | n/a* (0.0398) | 43 |
 | `lora_smolvlm2_2_2b` (single-tile 384px) | 0.7430 (0.6862) | 0.3285 `[0.1703, 0.4189]` | 0.2448 / 0.3703 | 0.2836 | 0.1837 | 22 |
 | `lora_internvl3_5_2b` (single-tile 448px) | 0.8031 (0.8404) | 0.3847 `[0.2103, 0.4755]` | 0.3279 / 0.4131 | 0.2954 | 0.3202 | 24 |
-| `lora_qwen35_2b` (seed 42) | 0.8419 (0.8511) | 0.5034 `[0.3559, 0.5572]` | 0.3905 / 0.5598 | 0.3518 | 0.4594 | 28 |
+| `lora_qwen35_2b` (seed 42) | 0.8242 (0.8511) | 0.4947 `[0.3457, 0.5432]` | 0.3827 / 0.5507 | 0.3464 | 0.3695 | 18 |
 | `lora_qwen3_vl_2b` (v2 parity) | 0.8771 (0.8989) | 0.5675 `[0.4015, 0.6263]` | 0.5034 / 0.5995 | 0.3795 | 0.5463 | 12 |
 | `lora_qwen35_2b_seed123` (seed 123) | 0.8721 (0.9043) | 0.5719 `[0.3962, 0.6292]` | 0.4262 / 0.6447 | 0.4838 | 0.5451 | 2 |
 
@@ -61,20 +61,22 @@ PCBDefect-VQA/
 │   └── stage1_diagnostics/ # Stage 1 probe report & SolDef_c02 visual flip audit
 ├── notebooks/
 │   ├── 01_dataset_construction/
+│   ├── 02_zero_shot/
 │   ├── 03_lora_finetuning/
 │   └── 04_audit_and_figures/
 ├── training/               # Exact-parity 16-bit LoRA training scripts
 ├── results/
 │   ├── tables/             # Final locked Paper 1 tables (CSV & Markdown)
 │   ├── audits/             # Uniqueness, invented classes, metadata, PKU recall, seed variance, train-only T3
-│   ├── diagnostics/        # PKU perception bottleneck, Vision-LoRA diagnostic, 8-fold LOTO, VisA pHash
+│   ├── diagnostics/        # PKU perception bottleneck, Vision-LoRA diagnostic, 8-fold LOTO, VisA pHash, ResNet-50 aug control
 │   ├── zero_shot/          # 8-model zero-shot predictions & summary CSVs
 │   ├── lora/               # 5 LoRA run predictions, logs & manifests (weights hosted externally)
 │   └── t4_224/             # Prompt-matched fine-tuned T4 224-token audit & parser visual spot-check
 ├── figures/                # Publication-ready Fig 1–7 and Fig A1 (PDF + 300 DPI PNG)
 ├── scripts/                # Local dataset verification helper
 └── docs/
-    └── EXPERIMENT_LOG.md   # Technical decision log, parity catches & methodological disclosures
+    ├── EXPERIMENT_LOG.md   # Technical decision log, parity catches & methodological disclosures
+    └── overfitting_analysis_report.md # Post-epoch 1–2 overfitting diagnostic report
 ```
 
 ---
